@@ -1,0 +1,2034 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="DSP operations, delivery, metadata, rights, royalties and troubleshooting wiki.">
+<title>DSP Operations Wiki</title>
+<style>
+:root{color-scheme:dark;--bg:#070912;--panel:#101522;--panel2:#171d2c;--text:#f7f8ff;--muted:#a8b0c3;--line:#293148;--purple:#8065ff;--cyan:#20d6c7;--max:1240px}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:145px}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:#aa99ff;text-underline-offset:3px}button,input{font:inherit}.nav{position:sticky;top:0;z-index:20;border-bottom:1px solid #ffffff14;background:#070912dc;backdrop-filter:blur(18px)}.navin{width:min(calc(100% - 32px),var(--max));height:72px;margin:auto;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:12px;color:#fff;font-weight:850;text-decoration:none}.logo{width:40px;height:40px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(135deg,var(--purple),var(--cyan));box-shadow:0 12px 30px #8065ff55}.navlinks{display:flex;align-items:center;gap:22px}.navlinks a{color:var(--muted);text-decoration:none;font-size:14px}.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}.hero:before{content:"";position:absolute;width:700px;height:700px;right:-260px;top:-400px;border-radius:50%;background:radial-gradient(circle,#8065ff55,transparent 68%)}.hero:after{content:"";position:absolute;width:500px;height:500px;left:-220px;bottom:-340px;border-radius:50%;background:radial-gradient(circle,#20d6c733,transparent 68%)}.heroin{position:relative;width:min(calc(100% - 32px),var(--max));margin:auto;padding:clamp(80px,11vw,140px) 0 90px}.eyebrow,.kicker{color:#65eadf;font-size:12px;font-weight:850;letter-spacing:.14em;text-transform:uppercase}.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:7px 12px;border:1px solid #20d6c755;border-radius:999px;background:#20d6c710}.dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px var(--cyan)}.hero h1{max-width:990px;margin:20px 0 0;font-size:clamp(48px,8vw,100px);line-height:.94;letter-spacing:-.07em;background:linear-gradient(105deg,#fff 15%,#b9aaff 55%,#5be5da);-webkit-background-clip:text;color:transparent}.lead{max-width:730px;margin:26px 0 0;color:var(--muted);font-size:clamp(17px,2vw,21px)}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}.btn{display:inline-flex;align-items:center;min-height:50px;padding:10px 18px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:#fff;font-weight:800;text-decoration:none}.primary{border:0;background:linear-gradient(135deg,var(--purple),#597cff);box-shadow:0 14px 35px #715fff4a}.stats{display:grid;grid-template-columns:repeat(3,1fr);max-width:680px;margin-top:52px;border:1px solid var(--line);border-radius:18px;background:#101522bb}.stat{padding:18px 22px}.stat+.stat{border-left:1px solid var(--line)}.stat strong{display:block;font-size:21px}.stat span{color:var(--muted);font-size:12px}.overview{width:min(calc(100% - 32px),var(--max));margin:auto;padding:75px 0}.overview h2,.workspace h2{margin:8px 0 28px;font-size:clamp(34px,5vw,50px);line-height:1.04;letter-spacing:-.05em}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{padding:24px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#151b2a,#0d111b)}.icon{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:#8065ff22;color:#b7aaff}.card h3{margin:17px 0 6px}.card p{margin:0;color:var(--muted);font-size:14px}.wiki{border-top:1px solid var(--line);background:#0a0d16}.workspace{width:min(calc(100% - 32px),var(--max));margin:auto;padding:70px 0 100px}.workhead{display:flex;align-items:end;justify-content:space-between;gap:20px}.search{width:min(100%,350px);padding:13px 16px;border:1px solid var(--line);border-radius:13px;outline:0;background:var(--panel);color:#fff}.search:focus{border-color:var(--purple);box-shadow:0 0 0 3px #8065ff25}.tabwrap{position:sticky;top:72px;z-index:10;overflow-x:auto;padding:10px;border:1px solid var(--line);border-radius:17px;background:#101522ee;backdrop-filter:blur(18px)}.tabs{display:flex;gap:7px;min-width:max-content}.tab{padding:9px 13px;border:1px solid transparent;border-radius:11px;background:transparent;color:var(--muted);cursor:pointer;white-space:nowrap;font-size:13px;font-weight:750}.tab:hover{color:#fff;background:#ffffff0a}.tab[aria-selected=true]{border-color:#917cff55;background:linear-gradient(135deg,#8065ff45,#20d6c51b);color:#fff}.panel{margin-top:16px;padding:clamp(22px,4vw,44px);border:1px solid var(--line);border-radius:22px;background:var(--panel);box-shadow:0 30px 90px #0004}.panel[hidden]{display:none}.panel>h1:first-child{margin-top:0}.panel h1,.panel h2,.panel h3{line-height:1.25;letter-spacing:-.025em}.panel h1{margin:45px 0 16px;font-size:clamp(29px,4vw,43px)}.panel h2{margin:40px 0 13px;padding-bottom:9px;border-bottom:1px solid var(--line);font-size:24px}.panel h3{margin:29px 0 9px;font-size:19px}.anchor{float:left;width:1em;margin-left:-1.05em;text-decoration:none;opacity:0}.panel h1:hover .anchor,.panel h2:hover .anchor,.panel h3:hover .anchor,.anchor:focus{opacity:1}blockquote{margin:20px 0;padding:14px 18px;border-left:4px solid var(--purple);border-radius:0 12px 12px 0;background:#8065ff12;color:#ced3df}blockquote p{margin:4px 0}hr{margin:38px 0;border:0;border-top:1px solid var(--line)}table{display:block;width:100%;margin:20px 0 28px;border-collapse:collapse;overflow-x:auto;font-size:14px}th,td{min-width:145px;padding:11px 13px;border:1px solid var(--line);text-align:left;vertical-align:top}th{background:#1c2436}tr:nth-child(even) td{background:#ffffff03}code{padding:2px 5px;border-radius:5px;background:#20283a;font:.9em ui-monospace,Consolas,monospace}pre{overflow:auto;padding:16px;border:1px solid var(--line);border-radius:12px;background:#06080e}pre code{padding:0;background:none}.empty{display:none;padding:50px;color:var(--muted);text-align:center}footer{padding:28px;border-top:1px solid var(--line);color:var(--muted);text-align:center;font-size:13px}
+@media(max-width:780px){.navlinks>a:not(.btn){display:none}.cards{grid-template-columns:1fr}.workhead{align-items:stretch;flex-direction:column}.search{width:100%}.stats{grid-template-columns:1fr}.stat+.stat{border-left:0;border-top:1px solid var(--line)}}@media(max-width:520px){.hero h1{font-size:47px}.heroin{padding-top:65px}.anchor{display:none}}@media print{.nav,.hero,.overview,.tabwrap,.search,footer{display:none!important}.workspace{width:100%;padding:0}.panel[hidden]{display:block}.panel{border:0;box-shadow:none;break-after:page}body{color:#111;background:#fff}}
+</style></head><body id="top">
+<header class="nav"><nav class="navin"><a class="brand" href="#top"><span class="logo">♫</span>DSP Operations</a><div class="navlinks"><a href="#overview">Overview</a><a href="#wiki">Knowledge base</a><a class="btn primary" href="#wiki">Explore wiki</a></div></nav></header>
+<main><section class="hero"><div class="heroin"><div class="eyebrow"><span class="dot"></span>Operations knowledge base</div><h1>Master the digital music ecosystem.</h1><p class="lead">A practical field guide for delivering, managing, monetizing, and troubleshooting music across the world's leading digital service providers.</p><div class="actions"><a class="btn primary" href="#wiki">Open the knowledge base →</a><a class="btn" href="#overview">What’s inside</a></div><div class="stats"><div class="stat"><strong>18</strong><span>Operations chapters</span></div><div class="stat"><strong>Global + MENA</strong><span>DSP coverage</span></div><div class="stat"><strong>End to end</strong><span>Release lifecycle</span></div></div></div></section>
+<section class="overview" id="overview"><span class="kicker">Built for music operations</span><h2>Everything your team needs, in one clear playbook.</h2><div class="cards"><article class="card"><div class="icon">◆</div><h3>Release operations</h3><p>Prepare, validate, deliver, update, transfer, and take down releases with fewer errors.</p></article><article class="card"><div class="icon">◎</div><h3>DSP intelligence</h3><p>Understand platform behavior, artist mapping, editorial tools, policies, and reporting.</p></article><article class="card"><div class="icon">↗</div><h3>Fast troubleshooting</h3><p>Use practical playbooks, escalation standards, controls, KPIs, and reusable templates.</p></article></div></section>
+<section class="wiki" id="wiki"><div class="workspace"><div class="workhead"><div><span class="kicker">Interactive wiki</span><h2>Explore by chapter</h2></div><input class="search" id="search" type="search" placeholder="Search all sections…" aria-label="Search wiki"></div><div class="tabwrap"><div class="tabs" id="tabs" role="tablist"></div></div><div id="panels"></div><div class="empty" id="empty">No section matches your search.</div></div></section><article id="source" hidden><h1 id="digital-service-providers-dsps-operations-wiki"><a class="anchor" href="#digital-service-providers-dsps-operations-wiki">#</a>Digital Service Providers (DSPs) — Operations Wiki</h1>
+<blockquote>
+<p><strong>Audience:</strong> Music-distribution operations, content delivery, metadata QC, rights management, editorial, and support teams<br><strong>Coverage:</strong> Major global and MENA DSPs, including Spotify, Apple Music, YouTube Music, Amazon Music, Deezer, Anghami, TikTok, Meta, and Snapchat<br><strong>Version:</strong> 1.0 — 28 July 2026<br><strong>Document owner:</strong> Operations  </p>
+</blockquote>
+<hr>
+<h2 id="how-to-use-this-wiki"><a class="anchor" href="#how-to-use-this-wiki">#</a>How to use this wiki</h2>
+<p>This is a working operations manual. Use it to:</p>
+<ul>
+<li>prepare and quality-check releases before delivery;</li>
+<li>understand how DSPs receive, display, monetize, and report music;</li>
+<li>troubleshoot delivery, mapping, availability, and rights issues;</li>
+<li>manage artist profiles and editorial opportunities;</li>
+<li>document escalations consistently;</li>
+<li>train new operations team members.</li>
+</ul>
+<p>Platform rules, commercial terms, supported formats, and portal features change. The current contract, delivery specification, style guide, and partner documentation always override this wiki.</p>
+<h3 id="quick-navigation"><a class="anchor" href="#quick-navigation">#</a>Quick navigation</h3>
+<ol>
+<li><a href="#1-dsp-fundamentals">DSP fundamentals</a></li>
+<li><a href="#2-the-digital-music-supply-chain">The digital music supply chain</a></li>
+<li><a href="#3-release-metadata">Release metadata</a></li>
+<li><a href="#4-assets-and-technical-qc">Assets and technical QC</a></li>
+<li><a href="#5-identifiers">Identifiers</a></li>
+<li><a href="#6-rights-ownership-and-policies">Rights, ownership, and policies</a></li>
+<li><a href="#7-release-operations-workflow">Release operations workflow</a></li>
+<li><a href="#8-updates-takedowns-and-catalogue-transfers">Updates, takedowns, and catalogue transfers</a></li>
+<li><a href="#9-artist-mapping-and-profile-management">Artist mapping and profile management</a></li>
+<li><a href="#10-editorial-and-release-marketing">Editorial and release marketing</a></li>
+<li><a href="#11-royalties-statements-and-analytics">Royalties, statements, and analytics</a></li>
+<li><a href="#12-platform-directory">Platform directory</a></li>
+<li><a href="#13-troubleshooting-playbooks">Troubleshooting playbooks</a></li>
+<li><a href="#14-escalation-standards">Escalation standards</a></li>
+<li><a href="#15-operational-controls-and-kpis">Operational controls and KPIs</a></li>
+<li><a href="#16-templates">Templates</a></li>
+<li><a href="#17-glossary">Glossary</a></li>
+<li><a href="#18-official-references">Official references</a></li>
+</ol>
+<hr>
+<h1 id="1-dsp-fundamentals"><a class="anchor" href="#1-dsp-fundamentals">#</a>1. DSP fundamentals</h1>
+<h2 id="11-what-is-a-dsp"><a class="anchor" href="#11-what-is-a-dsp">#</a>1.1 What is a DSP?</h2>
+<p>In music operations, a <strong>Digital Service Provider (DSP)</strong> is a digital platform that makes music available to consumers. The term includes:</p>
+<ul>
+<li>subscription and advertising-supported streaming services;</li>
+<li>download stores;</li>
+<li>video and music-video services;</li>
+<li>social and short-form video platforms;</li>
+<li>user-generated-content platforms using audio recognition;</li>
+<li>DJ download and streaming stores;</li>
+<li>regional streaming services;</li>
+<li>fitness, gaming, telecom, and other licensed music services.</li>
+</ul>
+<p>Not every DSP uses the same business model. A service may combine several models.</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Consumer experience</th>
+<th>Typical monetization</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Subscription streaming</td>
+<td>On-demand listening</td>
+<td>Share of subscription revenue</td>
+</tr>
+<tr>
+<td>Ad-supported streaming</td>
+<td>Free listening with ads</td>
+<td>Share of advertising revenue</td>
+</tr>
+<tr>
+<td>Download</td>
+<td>Permanent digital purchase</td>
+<td>Per-unit wholesale or revenue share</td>
+</tr>
+<tr>
+<td>UGC/social</td>
+<td>Music used in user videos or creations</td>
+<td>Licensed usage, creation, view, or revenue-share model</td>
+</tr>
+<tr>
+<td>Video</td>
+<td>Official videos, art tracks, UGC</td>
+<td>Advertising and subscription revenue</td>
+</tr>
+<tr>
+<td>DJ store</td>
+<td>Download or DJ-integrated streaming</td>
+<td>Per-download or subscription revenue</td>
+</tr>
+<tr>
+<td>Radio/non-interactive</td>
+<td>Programmed listening</td>
+<td>Statutory, direct, or platform licensing model</td>
+</tr>
+</tbody></table>
+<h2 id="12-dsp-distributor-label-and-artist"><a class="anchor" href="#12-dsp-distributor-label-and-artist">#</a>1.2 DSP, distributor, label, and artist</h2>
+<table>
+<thead>
+<tr>
+<th>Party</th>
+<th>Main responsibility</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Artist/rights holder</td>
+<td>Owns or controls rights; supplies accurate content and approvals</td>
+</tr>
+<tr>
+<td>Label</td>
+<td>Develops and markets releases; manages recording rights and label metadata</td>
+</tr>
+<tr>
+<td>Distributor/aggregator</td>
+<td>Validates, packages, delivers, updates, reports, and pays according to its agreement</td>
+</tr>
+<tr>
+<td>DSP</td>
+<td>Ingests, displays, makes available, monetizes, and reports usage</td>
+</tr>
+<tr>
+<td>Publisher/PRO/CMO/MLC</td>
+<td>Administers composition rights or related royalties</td>
+</tr>
+<tr>
+<td>UGC rights administrator</td>
+<td>Delivers references, manages claims, conflicts, allowlists, and disputes</td>
+</tr>
+</tbody></table>
+<h2 id="13-what-a-dsp-does-not-normally-do"><a class="anchor" href="#13-what-a-dsp-does-not-normally-do">#</a>1.3 What a DSP does not normally do</h2>
+<p>A DSP usually does not:</p>
+<ul>
+<li>accept ordinary music deliveries by email;</li>
+<li>correct distributor-supplied release metadata directly for the label;</li>
+<li>decide who owns a master merely because an ISRC exists;</li>
+<li>guarantee playlist placement;</li>
+<li>guarantee a fixed per-stream rate;</li>
+<li>resolve a contractual rights dispute without evidence;</li>
+<li>preserve URLs, streams, playlist positions, or reviews after an incorrect takedown and redelivery.</li>
+</ul>
+<hr>
+<h1 id="2-the-digital-music-supply-chain"><a class="anchor" href="#2-the-digital-music-supply-chain">#</a>2. The digital music supply chain</h1>
+<h2 id="21-standard-flow"><a class="anchor" href="#21-standard-flow">#</a>2.1 Standard flow</h2>
+<ol>
+<li>Rights holder approves audio, artwork, metadata, rights, territories, and release plan.</li>
+<li>Operations creates the release in the delivery system.</li>
+<li>QC validates metadata, assets, identifiers, rights, and dates.</li>
+<li>Distributor sends the release and commercial deal terms to selected DSPs.</li>
+<li>DSP ingests and validates the package.</li>
+<li>DSP maps artists, creates product pages, and schedules availability.</li>
+<li>Operations verifies pre-release or live pages.</li>
+<li>Marketing/editorial teams activate campaign tools.</li>
+<li>DSP reports usage and revenue.</li>
+<li>Distributor normalizes statements and accounts to rights holders.</li>
+</ol>
+<h2 id="22-ddex"><a class="anchor" href="#22-ddex">#</a>2.2 DDEX</h2>
+<p><strong>DDEX</strong> is a music-industry standards organization. Its <strong>Electronic Release Notification (ERN)</strong> standards support the communication of releases, resources, and deal terms from record companies or distributors to DSPs. A delivery may include:</p>
+<ul>
+<li>release and track metadata;</li>
+<li>sound recordings, videos, images, and other resources;</li>
+<li>identifiers;</li>
+<li>contributors;</li>
+<li>release dates;</li>
+<li>territory and usage rights;</li>
+<li>commercial model and takedown/update instructions.</li>
+</ul>
+<p>DDEX is a standard, not a universal guarantee that every DSP interprets every field identically. Each recipient may support a specific ERN version, release profile, controlled vocabulary, or partner-specific rule.</p>
+<h2 id="23-delivery-states"><a class="anchor" href="#23-delivery-states">#</a>2.3 Delivery states</h2>
+<p>Use these internal states consistently:</p>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Draft</td>
+<td>Incomplete and not ready for QC</td>
+</tr>
+<tr>
+<td>Awaiting information</td>
+<td>Blocked by missing approval, rights, metadata, or assets</td>
+</tr>
+<tr>
+<td>QC failed</td>
+<td>Checked and returned for correction</td>
+</tr>
+<tr>
+<td>QC passed</td>
+<td>Complete and approved for delivery</td>
+</tr>
+<tr>
+<td>Delivered</td>
+<td>Sent to the DSP or distributor</td>
+</tr>
+<tr>
+<td>Ingesting</td>
+<td>Accepted for processing but not confirmed live</td>
+</tr>
+<tr>
+<td>Rejected</td>
+<td>Failed recipient validation or policy review</td>
+</tr>
+<tr>
+<td>Scheduled</td>
+<td>Ingested and set for future availability</td>
+</tr>
+<tr>
+<td>Live</td>
+<td>Verified available in intended territories</td>
+</tr>
+<tr>
+<td>Update pending</td>
+<td>Metadata or asset correction is processing</td>
+</tr>
+<tr>
+<td>Takedown pending</td>
+<td>Removal instruction is processing</td>
+</tr>
+<tr>
+<td>Removed</td>
+<td>Confirmed unavailable in intended territories</td>
+</tr>
+</tbody></table>
+<p>Do not treat “delivered” as “live.”</p>
+<hr>
+<h1 id="3-release-metadata"><a class="anchor" href="#3-release-metadata">#</a>3. Release metadata</h1>
+<h2 id="31-metadata-hierarchy"><a class="anchor" href="#31-metadata-hierarchy">#</a>3.1 Metadata hierarchy</h2>
+<h3 id="release-level-fields"><a class="anchor" href="#release-level-fields">#</a>Release-level fields</h3>
+<ul>
+<li>release title and version;</li>
+<li>display artist(s);</li>
+<li>label name;</li>
+<li>product identifier: UPC/EAN/GTIN or approved proprietary equivalent;</li>
+<li>original release date;</li>
+<li>digital release/start date;</li>
+<li>release type;</li>
+<li>primary and secondary genre, where supported;</li>
+<li>language;</li>
+<li>copyright lines;</li>
+<li>artwork;</li>
+<li>territories and deal dates;</li>
+<li>parental advisory or explicit designation;</li>
+<li>preorder/start-of-preview information, where supported.</li>
+</ul>
+<h3 id="track-level-fields"><a class="anchor" href="#track-level-fields">#</a>Track-level fields</h3>
+<ul>
+<li>track title and version;</li>
+<li>primary, featured, remixer, and other display artists;</li>
+<li>ISRC;</li>
+<li>track number and disc number;</li>
+<li>audio language;</li>
+<li>explicit/clean/instrumental designation;</li>
+<li>genre, where supported;</li>
+<li>recording year;</li>
+<li>preview start, where supported;</li>
+<li>contributors and roles;</li>
+<li>production and publishing information;</li>
+<li>lyrics, where supported;</li>
+<li>audio resource and duration.</li>
+</ul>
+<h2 id="32-title-rules"><a class="anchor" href="#32-title-rules">#</a>3.2 Title rules</h2>
+<ul>
+<li>Enter the official title exactly as approved.</li>
+<li>Put version information in the version/subtitle field when the schema supports it.</li>
+<li>Do not add promotional phrases such as “New Single,” “Official Audio,” “Out Now,” prices, dates, URLs, or platform names.</li>
+<li>Do not use “Remix,” “Live,” “Acoustic,” “Instrumental,” “Radio Edit,” “Sped Up,” or “Slowed” unless the audio is genuinely that version.</li>
+<li>Apply consistent capitalization according to language and the recipient’s style guide.</li>
+<li>Do not translate a title unless an authorized localized-title field is available.</li>
+<li>Preserve intentional punctuation only when it is part of the official title and accepted by the receiving DSP.</li>
+<li>Avoid unnecessary artist names in titles when artists are already credited in contributor fields.</li>
+</ul>
+<h2 id="33-artist-roles"><a class="anchor" href="#33-artist-roles">#</a>3.3 Artist roles</h2>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Operational meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Primary artist</td>
+<td>Main performer whose profile should carry the release</td>
+</tr>
+<tr>
+<td>Featured artist</td>
+<td>Guest performer displayed as a featured credit</td>
+</tr>
+<tr>
+<td>With artist</td>
+<td>Collaborating display artist where supported</td>
+</tr>
+<tr>
+<td>Remixer</td>
+<td>Creator of the remix</td>
+</tr>
+<tr>
+<td>Composer</td>
+<td>Writer of the music/composition</td>
+</tr>
+<tr>
+<td>Lyricist</td>
+<td>Writer of lyrics</td>
+</tr>
+<tr>
+<td>Producer</td>
+<td>Person responsible for production</td>
+</tr>
+<tr>
+<td>Performer</td>
+<td>Instrumental or vocal performer</td>
+</tr>
+<tr>
+<td>Conductor/orchestra/choir</td>
+<td>Classical-specific contributor role</td>
+</tr>
+</tbody></table>
+<p>Rules:</p>
+<ul>
+<li>Use a contributor’s full professional name.</li>
+<li>Keep spelling identical across the catalogue unless an approved name change applies.</li>
+<li>Do not use a group name as an individual songwriter unless contractually and technically correct.</li>
+<li>Do not place featured artists only in the title; populate the correct role.</li>
+<li>Provide existing DSP artist IDs/URLs during delivery when supported.</li>
+<li>Verify that “Various Artists” is used only when the release qualifies under the recipient’s rules.</li>
+</ul>
+<h2 id="34-release-types"><a class="anchor" href="#34-release-types">#</a>3.4 Release types</h2>
+<p>Do not determine release type from marketing language alone. The DSP may classify it from track count and duration.</p>
+<table>
+<thead>
+<tr>
+<th>Internal type</th>
+<th>Practical use</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Single</td>
+<td>One track, or a small product classified as a single by the DSP</td>
+</tr>
+<tr>
+<td>EP</td>
+<td>Multi-track short-form release</td>
+</tr>
+<tr>
+<td>Album</td>
+<td>Longer multi-track release</td>
+</tr>
+<tr>
+<td>Compilation</td>
+<td>Collection involving multiple artists or previously issued recordings</td>
+</tr>
+<tr>
+<td>Deluxe/expanded</td>
+<td>Materially expanded edition of an existing product</td>
+</tr>
+<tr>
+<td>Bundle</td>
+<td>Product combining eligible resource types where supported</td>
+</tr>
+</tbody></table>
+<p>Platform display classification may differ. Never promise the label that every DSP will show the same category.</p>
+<h2 id="35-dates"><a class="anchor" href="#35-dates">#</a>3.5 Dates</h2>
+<ul>
+<li><strong>Original release date:</strong> first legitimate public release of the content.</li>
+<li><strong>Digital release date/start date:</strong> when the current product becomes available.</li>
+<li><strong>Preorder date:</strong> when a purchase or save action begins, where supported.</li>
+</ul>
+<p>For catalogue transfers and redeliveries, preserve the original release date. Do not reset it to make old recordings appear new.</p>
+<h2 id="36-copyright-lines"><a class="anchor" href="#36-copyright-lines">#</a>3.6 Copyright lines</h2>
+<h3 id="-line-p-line"><a class="anchor" href="#-line-p-line">#</a>℗ line (P-line)</h3>
+<p>Identifies the party associated with the copyright in the sound recording for the stated year.</p>
+<p>Example:</p>
+<p><code>℗ 2026 Example Records</code></p>
+<h3 id="-line-c-line"><a class="anchor" href="#-line-c-line">#</a>© line (C-line)</h3>
+<p>Identifies the party associated with copyright in the release-level artwork, packaging, or other product material for the stated year.</p>
+<p>Example:</p>
+<p><code>© 2026 Example Records</code></p>
+<p>The lines are rights statements, not substitutes for contracts or chain-of-title evidence.</p>
+<h2 id="37-language-script-and-localization"><a class="anchor" href="#37-language-script-and-localization">#</a>3.7 Language, script, and localization</h2>
+<ul>
+<li>Identify the language of the audio separately from the language/script of the metadata where schemas distinguish them.</li>
+<li>Use Arabic script for an official Arabic title; use Latin transliteration only in an authorized localization field.</li>
+<li>Do not mix translations, transliterations, and original titles in one field unless required by the platform’s current style guide.</li>
+<li>Confirm Arabic artist spelling across releases to prevent duplicate profiles.</li>
+<li>For bilingual branding, establish a canonical display name and documented alternatives.</li>
+</ul>
+<h2 id="38-explicit-content"><a class="anchor" href="#38-explicit-content">#</a>3.8 Explicit content</h2>
+<p>Mark a track explicit when required by the platform or local rules. Check:</p>
+<ul>
+<li>strong or sexual language;</li>
+<li>references to violence, drugs, or discriminatory language;</li>
+<li>explicit artwork or video;</li>
+<li>whether a genuinely edited clean version exists.</li>
+</ul>
+<p>Never label an unchanged explicit recording as clean. A clean edit is a distinct recording and normally requires its own ISRC.</p>
+<h2 id="39-genres"><a class="anchor" href="#39-genres">#</a>3.9 Genres</h2>
+<ul>
+<li>Select the closest supported genre; controlled vocabularies differ by DSP.</li>
+<li>Do not create exact cross-platform mappings that imply unavailable genres are identical.</li>
+<li>Maintain a governed internal genre map with: source genre, DSP genre, confidence, reviewer, and last-updated date.</li>
+<li>Beatport and other specialist stores require especially accurate electronic genre/subgenre mapping.</li>
+</ul>
+<hr>
+<h1 id="4-assets-and-technical-qc"><a class="anchor" href="#4-assets-and-technical-qc">#</a>4. Assets and technical QC</h1>
+<h2 id="41-audio-master"><a class="anchor" href="#41-audio-master">#</a>4.1 Audio master</h2>
+<p>Preferred operational master:</p>
+<ul>
+<li>lossless WAV;</li>
+<li>stereo;</li>
+<li>native sample rate and bit depth;</li>
+<li>no lossy-to-lossless transcoding;</li>
+<li>correct channel orientation;</li>
+<li>no clipping, corruption, unexpected silence, speed change, or truncation;</li>
+<li>exact intended version.</li>
+</ul>
+<p>Do not create a “high-resolution” file by upsampling a lower-quality source.</p>
+<h3 id="audio-qc-checklist"><a class="anchor" href="#audio-qc-checklist">#</a>Audio QC checklist</h3>
+<ul>
+<li><input disabled="" type="checkbox"> File opens and plays fully.</li>
+<li><input disabled="" type="checkbox"> Duration broadly matches metadata and approved master.</li>
+<li><input disabled="" type="checkbox"> Beginning and ending are intentional.</li>
+<li><input disabled="" type="checkbox"> No unintended silence.</li>
+<li><input disabled="" type="checkbox"> No digital clipping, clicks, dropouts, distortion, or watermark.</li>
+<li><input disabled="" type="checkbox"> Left/right channels are correct.</li>
+<li><input disabled="" type="checkbox"> Track order matches approved sequence.</li>
+<li><input disabled="" type="checkbox"> Explicit status is correct.</li>
+<li><input disabled="" type="checkbox"> Version title matches audio.</li>
+<li><input disabled="" type="checkbox"> No duplicate or missing files.</li>
+<li><input disabled="" type="checkbox"> Audio checksum or fingerprint is retained internally.</li>
+</ul>
+<h2 id="42-spatial-and-immersive-audio"><a class="anchor" href="#42-spatial-and-immersive-audio">#</a>4.2 Spatial and immersive audio</h2>
+<p>Dolby Atmos and other immersive formats require a recipient-enabled delivery path and an approved immersive master. Operations should verify:</p>
+<ul>
+<li>DSP support and eligible territories/devices;</li>
+<li>required ADM BWF or other accepted package;</li>
+<li>stereo-to-immersive relationship;</li>
+<li>matching ISRC policy under the delivery agreement;</li>
+<li>loudness and true-peak requirements;</li>
+<li>timing alignment with stereo;</li>
+<li>correct language and version metadata;</li>
+<li>approved immersive QC report.</li>
+</ul>
+<p>Never assume a DSP accepts Atmos merely because its consumer app supports playback.</p>
+<h2 id="43-artwork"><a class="anchor" href="#43-artwork">#</a>4.3 Artwork</h2>
+<p>Safe cross-platform operational baseline:</p>
+<ul>
+<li>square;</li>
+<li>high-resolution RGB;</li>
+<li>sharp, correctly oriented, and not stretched;</li>
+<li>no unintended borders;</li>
+<li>no URLs, QR codes, prices, contact information, or store logos;</li>
+<li>no misleading platform badges;</li>
+<li>no unauthorized trademarks or third-party images;</li>
+<li>text matches supplied metadata;</li>
+<li>parental advisory marking is used only when appropriate.</li>
+</ul>
+<p>The exact pixel size, file size, format, and color-profile requirements must be checked against the current distributor/DSP specification.</p>
+<h3 id="artwork-qc"><a class="anchor" href="#artwork-qc">#</a>Artwork QC</h3>
+<ul>
+<li><input disabled="" type="checkbox"> Artist and title match metadata.</li>
+<li><input disabled="" type="checkbox"> Correct artwork is attached to the correct UPC.</li>
+<li><input disabled="" type="checkbox"> Rights are cleared.</li>
+<li><input disabled="" type="checkbox"> No pixelation or compression artifacts.</li>
+<li><input disabled="" type="checkbox"> No prohibited promotional text.</li>
+<li><input disabled="" type="checkbox"> No social handle, telephone number, URL, or QR code.</li>
+<li><input disabled="" type="checkbox"> No DSP branding.</li>
+<li><input disabled="" type="checkbox"> No template placeholders.</li>
+<li><input disabled="" type="checkbox"> Explicit marking is consistent with content.</li>
+</ul>
+<h2 id="44-music-video"><a class="anchor" href="#44-music-video">#</a>4.4 Music video</h2>
+<p>Check:</p>
+<ul>
+<li>codec/container and resolution;</li>
+<li>frame rate and aspect ratio;</li>
+<li>audio specification;</li>
+<li>no slate, bars, countdown, or unexpected black frames;</li>
+<li>correct ISRC and linked sound recording;</li>
+<li>clean/explicit status;</li>
+<li>captions/subtitles where required;</li>
+<li>territory rights for every visual element;</li>
+<li>thumbnail/poster image;</li>
+<li>ownership of footage, choreography, actors’ likenesses, logos, and locations.</li>
+</ul>
+<h2 id="45-lyrics"><a class="anchor" href="#45-lyrics">#</a>4.5 Lyrics</h2>
+<ul>
+<li>Submit only authorized lyrics.</li>
+<li>Match the exact recording and language.</li>
+<li>Do not include chord notation, section labels, contributor credits, or promotional text unless the recipient permits them.</li>
+<li>Distinguish synced/timed lyrics from plain text.</li>
+<li>Apply the DSP’s punctuation, repetition, and background-vocal guidance.</li>
+</ul>
+<hr>
+<h1 id="5-identifiers"><a class="anchor" href="#5-identifiers">#</a>5. Identifiers</h1>
+<h2 id="51-isrc"><a class="anchor" href="#51-isrc">#</a>5.1 ISRC</h2>
+<p>The <strong>International Standard Recording Code</strong> identifies a specific sound recording or music video. It does not identify the composition, artist, product, or current owner.</p>
+<p>Rules:</p>
+<ul>
+<li>retain the same ISRC when the identical recording is reused on another release;</li>
+<li>assign a new ISRC when a materially different recording or creatively changed version requires one;</li>
+<li>never recycle an ISRC for unrelated audio;</li>
+<li>do not infer ownership from the registrant element;</li>
+<li>maintain an assignment register;</li>
+<li>validate format before delivery.</li>
+</ul>
+<p>Common versions that may require different ISRCs include a newly recorded live version, remix, clean edit, instrumental, or materially changed master. Apply the current IFPI guidance to edge cases.</p>
+<h2 id="52-upc-ean-and-gtin"><a class="anchor" href="#52-upc-ean-and-gtin">#</a>5.2 UPC, EAN, and GTIN</h2>
+<p>A product identifier identifies the release/product, not the individual recording.</p>
+<ul>
+<li>A new product configuration normally needs a distinct identifier.</li>
+<li>Reusing identical tracks in a new release does not mean reusing the old product code.</li>
+<li>Catalogue transfer should preserve the existing product code when continuity is intended and accepted.</li>
+<li>Do not duplicate one UPC across unrelated products.</li>
+</ul>
+<h2 id="53-other-identifiers"><a class="anchor" href="#53-other-identifiers">#</a>5.3 Other identifiers</h2>
+<table>
+<thead>
+<tr>
+<th>Identifier</th>
+<th>Identifies</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ISWC</td>
+<td>Musical work/composition</td>
+</tr>
+<tr>
+<td>IPI/CAE</td>
+<td>Interested party in rights-management systems</td>
+</tr>
+<tr>
+<td>DPID</td>
+<td>Party participating in DDEX message exchange</td>
+</tr>
+<tr>
+<td>DSP artist ID</td>
+<td>A platform-specific artist profile</td>
+</tr>
+<tr>
+<td>Asset ID</td>
+<td>A platform/distributor-specific content object</td>
+</tr>
+<tr>
+<td>URI/URL</td>
+<td>Platform resource location; may change</td>
+</tr>
+<tr>
+<td>Proprietary release/track ID</td>
+<td>Internal or partner-specific entity</td>
+</tr>
+</tbody></table>
+<p>Never replace stable internal identifiers with consumer URLs. Store both.</p>
+<hr>
+<h1 id="6-rights-ownership-and-policies"><a class="anchor" href="#6-rights-ownership-and-policies">#</a>6. Rights, ownership, and policies</h1>
+<h2 id="61-minimum-rights-verification"><a class="anchor" href="#61-minimum-rights-verification">#</a>6.1 Minimum rights verification</h2>
+<p>Before delivery, confirm rights for:</p>
+<ul>
+<li>master recording;</li>
+<li>musical composition and lyrics;</li>
+<li>samples and interpolations;</li>
+<li>beats and production elements;</li>
+<li>artwork and photography;</li>
+<li>music-video footage;</li>
+<li>featured performers;</li>
+<li>territories;</li>
+<li>term;</li>
+<li>distribution, monetization, download, streaming, and UGC uses;</li>
+<li>name, image, and likeness where needed.</li>
+</ul>
+<h2 id="62-high-risk-content"><a class="anchor" href="#62-high-risk-content">#</a>6.2 High-risk content</h2>
+<p>Escalate before delivery:</p>
+<ul>
+<li>cover songs without the required licensing route;</li>
+<li>remixes without master and composition authorization;</li>
+<li>sampled recordings;</li>
+<li>karaoke, sound-alikes, tribute content, or impersonation;</li>
+<li>sped-up, slowed, reverbed, or looped versions created from third-party masters;</li>
+<li>DJ mixes and continuous mixes;</li>
+<li>public-domain compositions using protected recordings or arrangements;</li>
+<li>advertisements or branded songs;</li>
+<li>religious recitations and spoken-word recordings with disputed source ownership;</li>
+<li>generic audio, white noise, nature sounds, or functional content;</li>
+<li>AI-generated or AI-assisted content subject to platform disclosure rules;</li>
+<li>recordings already live through another distributor;</li>
+<li>suspiciously large or repetitive catalogue submissions.</li>
+</ul>
+<h2 id="63-ugc-rights-management"><a class="anchor" href="#63-ugc-rights-management">#</a>6.3 UGC rights management</h2>
+<p>UGC systems may create references/fingerprints and claim matching user videos.</p>
+<p>Only reference content that is:</p>
+<ul>
+<li>exclusively controlled for the claimed territories and term;</li>
+<li>sufficiently distinct for reliable matching;</li>
+<li>eligible under the platform’s policies;</li>
+<li>not built mainly from non-exclusive loops, production-library material, public-domain audio, or broadly licensed elements.</li>
+</ul>
+<p>Maintain:</p>
+<ul>
+<li>reference eligibility decision;</li>
+<li>ownership territories;</li>
+<li>policy: monetize, track, or block;</li>
+<li>allowlists;</li>
+<li>conflict history;</li>
+<li>disputes and counterclaims;</li>
+<li>evidence and contract references;</li>
+<li>release/asset/ISRC relationships.</li>
+</ul>
+<h2 id="64-artificial-streaming-and-manipulation"><a class="anchor" href="#64-artificial-streaming-and-manipulation">#</a>6.4 Artificial streaming and manipulation</h2>
+<p>Do not use or approve:</p>
+<ul>
+<li>guaranteed streams or playlist placement;</li>
+<li>bots, click farms, stream farms, or automated accounts;</li>
+<li>incentivized listening unrelated to genuine fan demand;</li>
+<li>repetitive self-streaming schemes;</li>
+<li>misleading advertising that drives non-voluntary playback;</li>
+<li>metadata designed to impersonate popular artists or capture searches.</li>
+</ul>
+<p>Potential consequences include stream removal, royalty withholding, content removal, profile penalties, distributor penalties, or termination.</p>
+<h2 id="65-fraud-and-impersonation-controls"><a class="anchor" href="#65-fraud-and-impersonation-controls">#</a>6.5 Fraud and impersonation controls</h2>
+<p>Red flags:</p>
+<ul>
+<li>artist name closely imitates a known artist;</li>
+<li>artwork contains a famous artist not credited or contracted;</li>
+<li>contributor names differ across documents;</li>
+<li>new provider requests urgent release without chain of title;</li>
+<li>metadata switches after approval;</li>
+<li>an existing ISRC points to different audio;</li>
+<li>multiple distributors claim the same release;</li>
+<li>contact uses temporary or unverifiable details;</li>
+<li>takedown request lacks authority.</li>
+</ul>
+<p>Pause delivery and require evidence. Do not solve a rights dispute through metadata changes.</p>
+<hr>
+<h1 id="7-release-operations-workflow"><a class="anchor" href="#7-release-operations-workflow">#</a>7. Release operations workflow</h1>
+<h2 id="71-recommended-timeline"><a class="anchor" href="#71-recommended-timeline">#</a>7.1 Recommended timeline</h2>
+<table>
+<thead>
+<tr>
+<th>Timing</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>4–6 weeks before release</td>
+<td>Receive final assets, rights, campaign plan, target DSPs, and profile IDs</td>
+</tr>
+<tr>
+<td>3–4 weeks</td>
+<td>Complete QC and deliver</td>
+</tr>
+<tr>
+<td>2–3 weeks</td>
+<td>Resolve ingestion errors and verify mapping</td>
+</tr>
+<tr>
+<td>At least 7 days before</td>
+<td>Complete Spotify editorial pitch where eligible</td>
+</tr>
+<tr>
+<td>1–2 weeks</td>
+<td>Confirm pre-save/pre-add links and platform pages where available</td>
+</tr>
+<tr>
+<td>Release day</td>
+<td>Verify availability, metadata, artist mapping, audio, and territories</td>
+</tr>
+<tr>
+<td>1–3 days after</td>
+<td>Recheck delayed DSPs and log exceptions</td>
+</tr>
+<tr>
+<td>Weekly/monthly</td>
+<td>Reconcile catalogue, conflicts, statements, and open cases</td>
+</tr>
+</tbody></table>
+<p>The lead time is an internal safety target, not a universal DSP promise.</p>
+<h2 id="72-intake-gate"><a class="anchor" href="#72-intake-gate">#</a>7.2 Intake gate</h2>
+<p>Required before QC:</p>
+<ul>
+<li>final audio;</li>
+<li>final artwork;</li>
+<li>approved track order;</li>
+<li>full contributor names and roles;</li>
+<li>primary/featured/remixer roles;</li>
+<li>label and copyright lines;</li>
+<li>original and digital dates;</li>
+<li>ISRCs and product code;</li>
+<li>explicit status;</li>
+<li>territories;</li>
+<li>rights declaration;</li>
+<li>platform artist IDs;</li>
+<li>genre and language;</li>
+<li>editorial information;</li>
+<li>contact responsible for final approval.</li>
+</ul>
+<h2 id="73-metadata-qc"><a class="anchor" href="#73-metadata-qc">#</a>7.3 Metadata QC</h2>
+<ol>
+<li>Compare intake form, contracts, audio filenames, artwork, and platform history.</li>
+<li>Search the catalogue for duplicate ISRCs, UPCs, recordings, titles, and artist names.</li>
+<li>Confirm artist IDs.</li>
+<li>Validate dates and territories.</li>
+<li>Check contributor-role completeness.</li>
+<li>Check title/version formatting.</li>
+<li>Confirm P-line and C-line.</li>
+<li>Confirm explicit status and release type.</li>
+<li>Record QC result and corrections.</li>
+<li>Require final approval after material changes.</li>
+</ol>
+<h2 id="74-delivery"><a class="anchor" href="#74-delivery">#</a>7.4 Delivery</h2>
+<ul>
+<li>Select only contracted and suitable DSPs.</li>
+<li>Use the correct delivery profile.</li>
+<li>Preserve sender release and resource IDs.</li>
+<li>Record timestamp, recipient, batch/message ID, version, and operator.</li>
+<li>Capture acknowledgements and errors.</li>
+<li>Never edit the source package after delivery without creating a controlled revision.</li>
+</ul>
+<h2 id="75-post-delivery-verification"><a class="anchor" href="#75-post-delivery-verification">#</a>7.5 Post-delivery verification</h2>
+<p>Verify:</p>
+<ul>
+<li>receipt/acknowledgement;</li>
+<li>ingestion state;</li>
+<li>release and track count;</li>
+<li>release date;</li>
+<li>territory availability;</li>
+<li>artist mapping;</li>
+<li>title and version;</li>
+<li>artwork;</li>
+<li>audio/version;</li>
+<li>explicit marker;</li>
+<li>copyright lines;</li>
+<li>label;</li>
+<li>lyrics and credits where supported;</li>
+<li>URLs and platform IDs.</li>
+</ul>
+<h2 id="76-release-day-checklist"><a class="anchor" href="#76-release-day-checklist">#</a>7.6 Release-day checklist</h2>
+<ul>
+<li><input disabled="" type="checkbox"> Product is live in priority territories.</li>
+<li><input disabled="" type="checkbox"> All tracks play.</li>
+<li><input disabled="" type="checkbox"> Correct profile(s) show the release.</li>
+<li><input disabled="" type="checkbox"> Track order is correct.</li>
+<li><input disabled="" type="checkbox"> Artwork is correct.</li>
+<li><input disabled="" type="checkbox"> Explicit labels are correct.</li>
+<li><input disabled="" type="checkbox"> No duplicate product was created.</li>
+<li><input disabled="" type="checkbox"> Smart link resolves.</li>
+<li><input disabled="" type="checkbox"> Editorial/marketing team is informed.</li>
+<li><input disabled="" type="checkbox"> Exceptions have owners and deadlines.</li>
+</ul>
+<hr>
+<h1 id="8-updates-takedowns-and-catalogue-transfers"><a class="anchor" href="#8-updates-takedowns-and-catalogue-transfers">#</a>8. Updates, takedowns, and catalogue transfers</h1>
+<h2 id="81-updates"><a class="anchor" href="#81-updates">#</a>8.1 Updates</h2>
+<p>Use an update when the underlying release should remain the same and the recipient permits the field to change.</p>
+<p>Examples:</p>
+<ul>
+<li>spelling correction;</li>
+<li>contributor addition;</li>
+<li>label/copyright correction;</li>
+<li>genre correction;</li>
+<li>artwork replacement permitted by policy;</li>
+<li>artist-ID mapping instruction;</li>
+<li>territory or deal change.</li>
+</ul>
+<p>Do not assume every field can be changed. Audio replacement, primary artist changes, track-order changes, and product restructuring may require a new release or recipient approval.</p>
+<h3 id="update-controls"><a class="anchor" href="#update-controls">#</a>Update controls</h3>
+<ul>
+<li>identify the exact UPC, ISRC, DSP URL, and internal ID;</li>
+<li>state current value and required value;</li>
+<li>explain reason;</li>
+<li>attach approval;</li>
+<li>assess identity/stream-continuity risk;</li>
+<li>deliver once;</li>
+<li>monitor all recipients;</li>
+<li>verify rather than repeatedly redelivering.</li>
+</ul>
+<h2 id="82-takedowns"><a class="anchor" href="#82-takedowns">#</a>8.2 Takedowns</h2>
+<p>Types:</p>
+<ul>
+<li>full product;</li>
+<li>track/resource;</li>
+<li>territory-specific;</li>
+<li>time-limited rights expiry;</li>
+<li>rights or policy emergency;</li>
+<li>platform-specific.</li>
+</ul>
+<p>Before takedown:</p>
+<ul>
+<li>verify authority and exact target;</li>
+<li>check contractual notice requirements;</li>
+<li>assess other versions and linked UGC assets;</li>
+<li>record reason;</li>
+<li>obtain approval;</li>
+<li>notify affected stakeholders;</li>
+<li>preserve evidence.</li>
+</ul>
+<p>Emergency rights or legal matters may use an expedited process, but target verification remains mandatory.</p>
+<h2 id="83-catalogue-transfer"><a class="anchor" href="#83-catalogue-transfer">#</a>8.3 Catalogue transfer</h2>
+<p>Goal: change distributor or rights administrator while preserving availability and identity.</p>
+<p>Recommended sequence:</p>
+<ol>
+<li>Inventory releases, tracks, IDs, metadata, audio, artwork, dates, and profile mapping.</li>
+<li>Make the incoming delivery metadata and assets match the live catalogue.</li>
+<li>Preserve UPCs and ISRCs where the same products and recordings continue.</li>
+<li>Deliver through the incoming distributor.</li>
+<li>Confirm matching/live status.</li>
+<li>Only then instruct the outgoing distributor to remove its delivery.</li>
+<li>Monitor duplicate and availability windows.</li>
+<li>Reconcile platform IDs, UGC ownership, and statements.</li>
+</ol>
+<p>Never guarantee zero disruption. Playlist placements, social sounds, URLs, reviews, and historical analytics may be affected if matching fails.</p>
+<hr>
+<h1 id="9-artist-mapping-and-profile-management"><a class="anchor" href="#9-artist-mapping-and-profile-management">#</a>9. Artist mapping and profile management</h1>
+<h2 id="91-prevention"><a class="anchor" href="#91-prevention">#</a>9.1 Prevention</h2>
+<ul>
+<li>collect platform artist URLs/IDs before delivery;</li>
+<li>distinguish new artist from existing artist;</li>
+<li>use canonical spelling;</li>
+<li>record aliases and script variations;</li>
+<li>include recipient artist IDs in delivery when supported;</li>
+<li>check collaborations and duplicate names;</li>
+<li>keep a central artist registry.</li>
+</ul>
+<h2 id="92-wrong-profile-correction-packet"><a class="anchor" href="#92-wrong-profile-correction-packet">#</a>9.2 Wrong-profile correction packet</h2>
+<p>Include:</p>
+<ul>
+<li>DSP;</li>
+<li>incorrect release/track URL;</li>
+<li>incorrect artist-profile URL;</li>
+<li>correct artist-profile URL or “new profile required”;</li>
+<li>UPC;</li>
+<li>ISRC(s);</li>
+<li>artist name and role;</li>
+<li>distributor/label;</li>
+<li>release date;</li>
+<li>screenshot if helpful;</li>
+<li>requested action;</li>
+<li>evidence that the requester represents the artist or label.</li>
+</ul>
+<h2 id="93-merge-and-separation"><a class="anchor" href="#93-merge-and-separation">#</a>9.3 Merge and separation</h2>
+<p><strong>Merge</strong> profiles only when they represent the same artist identity.<br><strong>Separate</strong> when distinct artists share a name or catalogue has been mixed.</p>
+<p>Before a merge:</p>
+<ul>
+<li>compare images, biographies, locations, genres, social links, and catalogue;</li>
+<li>obtain artist/label approval;</li>
+<li>list content that belongs and does not belong;</li>
+<li>evaluate whether each platform supports a merge or only content remapping.</li>
+</ul>
+<h2 id="94-name-changes"><a class="anchor" href="#94-name-changes">#</a>9.4 Name changes</h2>
+<p>A name change is not merely a typo correction. Check:</p>
+<ul>
+<li>platform policy;</li>
+<li>full catalogue consistency;</li>
+<li>trademarks and identity;</li>
+<li>artist-profile access;</li>
+<li>social and marketing links;</li>
+<li>pending releases;</li>
+<li>featured appearances;</li>
+<li>whether a new profile will be created.</li>
+</ul>
+<hr>
+<h1 id="10-editorial-and-release-marketing"><a class="anchor" href="#10-editorial-and-release-marketing">#</a>10. Editorial and release marketing</h1>
+<h2 id="101-editorial-readiness"><a class="anchor" href="#101-editorial-readiness">#</a>10.1 Editorial readiness</h2>
+<p>Prepare:</p>
+<ul>
+<li>concise release story;</li>
+<li>genre and subgenre;</li>
+<li>mood and culture;</li>
+<li>language and market;</li>
+<li>artist location/origin;</li>
+<li>collaborators;</li>
+<li>marketing plan;</li>
+<li>social content;</li>
+<li>press/radio/live activity;</li>
+<li>priority territories;</li>
+<li>clean artwork and profile;</li>
+<li>delivery well before the pitch deadline.</li>
+</ul>
+<h2 id="102-editorial-rules"><a class="anchor" href="#102-editorial-rules">#</a>10.2 Editorial rules</h2>
+<ul>
+<li>A pitch is not a guarantee.</li>
+<li>Never pay for supposed official editorial placement.</li>
+<li>Do not make unsupported claims.</li>
+<li>Select the strongest eligible focus track.</li>
+<li>Avoid changing the pitched track or release after submission.</li>
+<li>Keep pitches factual, specific, and audience-focused.</li>
+</ul>
+<h2 id="103-profile-activation"><a class="anchor" href="#103-profile-activation">#</a>10.3 Profile activation</h2>
+<p>Before release:</p>
+<ul>
+<li>claim/verify artist tools;</li>
+<li>upload profile imagery and biography;</li>
+<li>confirm social links;</li>
+<li>configure team access with least privilege;</li>
+<li>enable two-factor authentication;</li>
+<li>prepare platform-native promotional assets;</li>
+<li>check upcoming content.</li>
+</ul>
+<hr>
+<h1 id="11-royalties-statements-and-analytics"><a class="anchor" href="#11-royalties-statements-and-analytics">#</a>11. Royalties, statements, and analytics</h1>
+<h2 id="111-no-universal-per-stream-rate"><a class="anchor" href="#111-no-universal-per-stream-rate">#</a>11.1 No universal per-stream rate</h2>
+<p>DSP royalties are not normally a fixed amount per stream. Revenue can depend on:</p>
+<ul>
+<li>service and country;</li>
+<li>subscription tier;</li>
+<li>advertising revenue;</li>
+<li>user or market share;</li>
+<li>currency;</li>
+<li>taxes and deductions;</li>
+<li>recording agreement;</li>
+<li>distributor fee or commission;</li>
+<li>minimum track eligibility rules;</li>
+<li>fraud adjustments;</li>
+<li>reporting period and exchange rate.</li>
+</ul>
+<h2 id="112-recording-versus-composition"><a class="anchor" href="#112-recording-versus-composition">#</a>11.2 Recording versus composition</h2>
+<p>A use may generate separate value for:</p>
+<ul>
+<li><strong>master/sound recording rights</strong>; and</li>
+<li><strong>composition/publishing rights</strong>.</li>
+</ul>
+<p>Receiving master revenue from a distributor does not mean all publishing royalties have been collected.</p>
+<h2 id="113-statement-fields"><a class="anchor" href="#113-statement-fields">#</a>11.3 Statement fields</h2>
+<p>Common fields:</p>
+<ul>
+<li>sales period;</li>
+<li>reporting period;</li>
+<li>DSP;</li>
+<li>territory;</li>
+<li>product and track;</li>
+<li>UPC and ISRC;</li>
+<li>artist and label;</li>
+<li>usage type;</li>
+<li>quantity;</li>
+<li>currency;</li>
+<li>gross amount;</li>
+<li>deductions;</li>
+<li>net amount;</li>
+<li>exchange rate;</li>
+<li>contract share;</li>
+<li>payable amount.</li>
+</ul>
+<h2 id="114-reconciliation-checks"><a class="anchor" href="#114-reconciliation-checks">#</a>11.4 Reconciliation checks</h2>
+<ul>
+<li>unknown ISRCs/UPCs;</li>
+<li>missing priority DSPs or months;</li>
+<li>duplicate lines;</li>
+<li>negative adjustments;</li>
+<li>unusual zero-value usage;</li>
+<li>currency conversion;</li>
+<li>tax/withholding;</li>
+<li>fraud deductions;</li>
+<li>territory anomalies;</li>
+<li>unmatched catalogue;</li>
+<li>catalogue delivered but never reported;</li>
+<li>reported content not owned.</li>
+</ul>
+<hr>
+<h1 id="12-platform-directory"><a class="anchor" href="#12-platform-directory">#</a>12. Platform directory</h1>
+<h2 id="121-platform-comparison"><a class="anchor" href="#121-platform-comparison">#</a>12.1 Platform comparison</h2>
+<table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>Core model</th>
+<th>Operator focus</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Spotify</td>
+<td>Subscription/ad-supported streaming</td>
+<td>Metadata, mapping, Spotify for Artists, editorial pitch, fraud</td>
+</tr>
+<tr>
+<td>Apple Music/iTunes</td>
+<td>Streaming/download ecosystem</td>
+<td>Style-guide compliance, credits, artist access, spatial audio</td>
+</tr>
+<tr>
+<td>YouTube Music/YouTube</td>
+<td>Streaming, video, UGC</td>
+<td>Art Tracks, OAC, Content ID, ownership, claims</td>
+</tr>
+<tr>
+<td>Amazon Music</td>
+<td>Streaming and voice ecosystem</td>
+<td>Mapping, artist tools, voice discovery, pitch</td>
+</tr>
+<tr>
+<td>Deezer</td>
+<td>Streaming</td>
+<td>Artist mapping, Deezer for Creators, metadata</td>
+</tr>
+<tr>
+<td>Anghami</td>
+<td>MENA streaming</td>
+<td>Arabic metadata, regional mapping, artist tools</td>
+</tr>
+<tr>
+<td>TikTok</td>
+<td>Short-form social/UGC</td>
+<td>Sound availability, clips, artist linking, commercial-use limits</td>
+</tr>
+<tr>
+<td>Meta</td>
+<td>Facebook/Instagram social/UGC</td>
+<td>Music library, Rights Manager, claims, allowlists</td>
+</tr>
+<tr>
+<td>Snapchat</td>
+<td>Social/AR/UGC</td>
+<td>Sound-library availability, clips, regional availability</td>
+</tr>
+<tr>
+<td>TIDAL</td>
+<td>Streaming/high quality</td>
+<td>Credits, mapping, high-quality audio</td>
+</tr>
+<tr>
+<td>Qobuz</td>
+<td>Streaming/download/high resolution</td>
+<td>Audio provenance, high-resolution delivery</td>
+</tr>
+<tr>
+<td>SoundCloud</td>
+<td>Streaming/UGC/creator</td>
+<td>Profile delivery, monetization, rights conflicts</td>
+</tr>
+<tr>
+<td>Pandora</td>
+<td>Radio/on-demand in supported market</td>
+<td>Catalogue ingestion, artist tools, radio programming</td>
+</tr>
+<tr>
+<td>Audiomack</td>
+<td>Streaming, strong emerging-market use</td>
+<td>Artist profiles, upload/distributor delivery, trending</td>
+</tr>
+<tr>
+<td>Boomplay</td>
+<td>Streaming, Africa focus</td>
+<td>Territory reach, profiles, metadata</td>
+</tr>
+<tr>
+<td>Yandex Music</td>
+<td>Streaming, regional</td>
+<td>Cyrillic/localization, mapping, availability</td>
+</tr>
+<tr>
+<td>JioSaavn</td>
+<td>Streaming, South Asia</td>
+<td>localization, mapping, regional metadata</td>
+</tr>
+<tr>
+<td>KKBOX</td>
+<td>Streaming, East Asia</td>
+<td>localization, territory and profile mapping</td>
+</tr>
+<tr>
+<td>Tencent/NetEase services</td>
+<td>China streaming ecosystem</td>
+<td>local partner delivery, licensing, localization</td>
+</tr>
+<tr>
+<td>Beatport</td>
+<td>Electronic DJ store/streaming</td>
+<td>exact genre/subgenre, label, mix/version, exclusivity</td>
+</tr>
+<tr>
+<td>Traxsource</td>
+<td>Electronic DJ download</td>
+<td>genre, label, release strategy</td>
+</tr>
+</tbody></table>
+<h2 id="122-spotify"><a class="anchor" href="#122-spotify">#</a>12.2 Spotify</h2>
+<h3 id="delivery-and-metadata"><a class="anchor" href="#delivery-and-metadata">#</a>Delivery and metadata</h3>
+<ul>
+<li>Music is normally delivered by a label or distributor.</li>
+<li>Spotify displays metadata supplied through that chain; corrections normally require a distributor update.</li>
+<li>Provide the intended Spotify artist ID to reduce mixed-artist mapping.</li>
+<li>Monitor upcoming releases in Spotify for Artists.</li>
+</ul>
+<h3 id="artist-tools"><a class="anchor" href="#artist-tools">#</a>Artist tools</h3>
+<p>Spotify for Artists supports profile management, team access, audience analytics, and eligible editorial pitches.</p>
+<h3 id="editorial"><a class="anchor" href="#editorial">#</a>Editorial</h3>
+<ul>
+<li>Pitch an eligible unreleased focus track through Spotify for Artists.</li>
+<li>Spotify states that pitching at least seven days before release makes the pitched song eligible for the artist’s followers’ Release Radar.</li>
+<li>Only one unreleased track can normally be pitched at a time for an artist.</li>
+</ul>
+<h3 id="common-issues"><a class="anchor" href="#common-issues">#</a>Common issues</h3>
+<ul>
+<li>release mapped to the wrong artist;</li>
+<li>upcoming release not visible;</li>
+<li>duplicate artist profile;</li>
+<li>metadata discrepancy;</li>
+<li>artificial-streaming warning;</li>
+<li>track/release held for review;</li>
+<li>loss of historical identity after redelivery;</li>
+<li>label-team access problem.</li>
+</ul>
+<h3 id="operator-response"><a class="anchor" href="#operator-response">#</a>Operator response</h3>
+<ol>
+<li>Verify the distributor delivery and artist ID.</li>
+<li>Check upcoming/live content.</li>
+<li>Submit the correct Spotify support route.</li>
+<li>Avoid takedown/redelivery unless necessary.</li>
+<li>Track URI, UPC, ISRC, case number, and before/after state.</li>
+</ol>
+<p>Official: <a href="https://support.spotify.com/us/artists/article/metadata-formatting-guidelines/">Spotify metadata guidelines</a>, <a href="https://support.spotify.com/us/artists/article/pitching-music-and-videos-to-spotify-playlist-editors/">pitching</a>, <a href="https://support.spotify.com/us/article/spotify-for-artists/">Spotify for Artists</a></p>
+<h2 id="123-apple-music-and-itunes"><a class="anchor" href="#123-apple-music-and-itunes">#</a>12.3 Apple Music and iTunes</h2>
+<h3 id="delivery-and-metadata-1"><a class="anchor" href="#delivery-and-metadata-1">#</a>Delivery and metadata</h3>
+<ul>
+<li>Labels generally deliver through an approved distributor or direct partner relationship.</li>
+<li>Apple communicates ingestion and asset problems through the delivery partner.</li>
+<li>Follow the current Apple Music Style Guide and delivery specification.</li>
+<li>Accurate contributor and role metadata supports credits and discovery.</li>
+</ul>
+<h3 id="artist-tools-1"><a class="anchor" href="#artist-tools-1">#</a>Artist tools</h3>
+<p>Apple Music for Artists supports profile access, analytics, imagery, lyrics-related workflows, promotion, and team roles.</p>
+<h3 id="special-considerations"><a class="anchor" href="#special-considerations">#</a>Special considerations</h3>
+<ul>
+<li>Apple Music and the iTunes Store can have different product or commercial behavior.</li>
+<li>Shazam insights are integrated into the artist ecosystem.</li>
+<li>Lossless and Dolby Atmos require eligible technical delivery.</li>
+<li>Motion artwork and other enhanced assets have separate specifications.</li>
+</ul>
+<h3 id="common-issues-1"><a class="anchor" href="#common-issues-1">#</a>Common issues</h3>
+<ul>
+<li>metadata/style-guide rejection;</li>
+<li>artist-page mapping;</li>
+<li>incorrect original release date;</li>
+<li>artwork rejection;</li>
+<li>contributor credits missing;</li>
+<li>Atmos/stereo mismatch;</li>
+<li>product available on one Apple surface but not another.</li>
+</ul>
+<p>Official: <a href="https://artists.apple.com/support/1119-music-metadata">Apple Music metadata</a>, <a href="https://artists.apple.com/support/1108-get-your-next-release-on-apple-music">distribution</a>, <a href="https://artists.apple.com/support/3391-artist-content-profile">artist profile</a>, <a href="https://artists.apple.com/support/1120-cover-art">cover art</a></p>
+<h2 id="124-youtube-music-youtube-art-tracks-and-content-id"><a class="anchor" href="#124-youtube-music-youtube-art-tracks-and-content-id">#</a>12.4 YouTube Music, YouTube, Art Tracks, and Content ID</h2>
+<h3 id="objects-to-understand"><a class="anchor" href="#objects-to-understand">#</a>Objects to understand</h3>
+<table>
+<thead>
+<tr>
+<th>Object</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Art Track</td>
+<td>Automatically generated audio release video</td>
+</tr>
+<tr>
+<td>Sound recording asset</td>
+<td>Rights-management object for a recording</td>
+</tr>
+<tr>
+<td>Music video asset</td>
+<td>Rights object for an official music video</td>
+</tr>
+<tr>
+<td>Reference</td>
+<td>Audio/video file used for matching</td>
+</tr>
+<tr>
+<td>Claim</td>
+<td>Assertion created when content matches or is manually claimed</td>
+</tr>
+<tr>
+<td>Ownership</td>
+<td>Territory-based share in an asset</td>
+</tr>
+<tr>
+<td>Policy</td>
+<td>Monetize, track, or block behavior</td>
+</tr>
+<tr>
+<td>OAC</td>
+<td>Official Artist Channel combining an artist’s YouTube presence</td>
+</tr>
+</tbody></table>
+<h3 id="content-id"><a class="anchor" href="#content-id">#</a>Content ID</h3>
+<p>YouTube scans uploads against eligible references. A matching rights holder can apply a policy subject to ownership and platform rules.</p>
+<p>Operations must:</p>
+<ul>
+<li>prevent ineligible references;</li>
+<li>set correct territory ownership;</li>
+<li>handle conflicts quickly;</li>
+<li>maintain allowlists;</li>
+<li>review disputes and appeals based on evidence;</li>
+<li>avoid claiming content outside controlled rights;</li>
+<li>associate official videos correctly;</li>
+<li>monitor reference overlaps and invalid claims.</li>
+</ul>
+<h3 id="official-artist-channel"><a class="anchor" href="#official-artist-channel">#</a>Official Artist Channel</h3>
+<p>OAC eligibility and setup depend on YouTube’s current criteria and partner workflow. Use the exact channel ID and artist identity. Check that the artist has an eligible official channel and qualifying music delivery.</p>
+<h3 id="common-issues-2"><a class="anchor" href="#common-issues-2">#</a>Common issues</h3>
+<ul>
+<li>Art Track missing;</li>
+<li>release on Topic channel but not OAC;</li>
+<li>incorrect artist mapping;</li>
+<li>Content ID asset has no active ownership;</li>
+<li>ownership conflict;</li>
+<li>reference overlap;</li>
+<li>official video not associated with recording;</li>
+<li>PGC video not claimable;</li>
+<li>claim released or excluded unexpectedly;</li>
+<li>channel-linking issue.</li>
+</ul>
+<p>Official: <a href="https://support.google.com/youtube/answer/2822002">Content ID for music partners</a>, <a href="https://support.google.com/youtube/answer/3503737">YouTube DDEX feed</a>, <a href="https://support.google.com/youtube/answer/6124382">verify delivery</a>, <a href="https://support.google.com/youtube/answer/9105565">music aggregators</a></p>
+<h2 id="125-amazon-music"><a class="anchor" href="#125-amazon-music">#</a>12.5 Amazon Music</h2>
+<h3 id="operational-focus"><a class="anchor" href="#operational-focus">#</a>Operational focus</h3>
+<ul>
+<li>deliver through the contracted label/distributor route;</li>
+<li>provide correct artist IDs and names;</li>
+<li>claim Amazon Music for Artists;</li>
+<li>check availability across relevant Amazon Music tiers and territories;</li>
+<li>consider voice-search discoverability: clean titles, canonical artist names, and accurate versions matter.</li>
+</ul>
+<h3 id="common-issues-3"><a class="anchor" href="#common-issues-3">#</a>Common issues</h3>
+<ul>
+<li>wrong artist profile;</li>
+<li>duplicate profile;</li>
+<li>release unavailable in a territory or tier;</li>
+<li>image/profile update delay;</li>
+<li>analytics access;</li>
+<li>pitch or campaign-tool eligibility.</li>
+</ul>
+<p>Official: <a href="https://artists.amazonmusic.com/">Amazon Music for Artists</a></p>
+<h2 id="126-deezer"><a class="anchor" href="#126-deezer">#</a>12.6 Deezer</h2>
+<h3 id="operational-focus-1"><a class="anchor" href="#operational-focus-1">#</a>Operational focus</h3>
+<ul>
+<li>distributor delivery and update control;</li>
+<li>correct profile mapping;</li>
+<li>Deezer for Creators access;</li>
+<li>artist imagery and profile information;</li>
+<li>territory availability;</li>
+<li>metadata and duplicate-release checks;</li>
+<li>fraud and stream-integrity monitoring.</li>
+</ul>
+<h3 id="common-issues-4"><a class="anchor" href="#common-issues-4">#</a>Common issues</h3>
+<ul>
+<li>mixed artist pages;</li>
+<li>profile claim/access;</li>
+<li>content missing after delivery;</li>
+<li>metadata correction delay;</li>
+<li>duplicate release;</li>
+<li>lyrics or credits supplied through a separate provider.</li>
+</ul>
+<p>Official: <a href="https://creators.deezer.com/">Deezer for Creators</a></p>
+<h2 id="127-anghami"><a class="anchor" href="#127-anghami">#</a>12.7 Anghami</h2>
+<h3 id="operational-focus-2"><a class="anchor" href="#operational-focus-2">#</a>Operational focus</h3>
+<ul>
+<li>Arabic and Latin artist-name consistency;</li>
+<li>correct Anghami artist profile ID;</li>
+<li>regional genre and language accuracy;</li>
+<li>Anghami for Artists/Creators access;</li>
+<li>MENA territory availability;</li>
+<li>local editorial planning;</li>
+<li>profile separation for same-name artists.</li>
+</ul>
+<h3 id="arabic-metadata-practices"><a class="anchor" href="#arabic-metadata-practices">#</a>Arabic metadata practices</h3>
+<ul>
+<li>Keep a canonical Arabic spelling.</li>
+<li>Record approved Latin transliteration separately.</li>
+<li>Do not alternate forms randomly across releases.</li>
+<li>Verify Arabic character variants and spacing.</li>
+<li>Supply profile links when requesting content moves.</li>
+</ul>
+<h3 id="common-issues-5"><a class="anchor" href="#common-issues-5">#</a>Common issues</h3>
+<ul>
+<li>another artist’s releases on the profile;</li>
+<li>a release mapped to a newly created duplicate page;</li>
+<li>search does not show the expected profile;</li>
+<li>artist access/verification;</li>
+<li>delayed or missing release;</li>
+<li>content live through two providers.</li>
+</ul>
+<p>Official: <a href="https://artists.anghami.com/">Anghami for Artists</a></p>
+<h2 id="128-tiktok"><a class="anchor" href="#128-tiktok">#</a>12.8 TikTok</h2>
+<h3 id="music-objects"><a class="anchor" href="#music-objects">#</a>Music objects</h3>
+<p>A delivered recording may become a sound available for user creations. User-created “original sounds” can exist separately from the official delivered sound.</p>
+<h3 id="operational-focus-3"><a class="anchor" href="#operational-focus-3">#</a>Operational focus</h3>
+<ul>
+<li>deliver the eligible track/clip through the contracted feed;</li>
+<li>verify sound title and artist;</li>
+<li>confirm start time/clip behavior according to partner capabilities;</li>
+<li>request linking/matching of original sounds only through supported processes;</li>
+<li>understand that business accounts may have different music access from personal accounts;</li>
+<li>distinguish consumer sound availability from rights-management reference status;</li>
+<li>monitor unauthorized, duplicate, or unavailable sounds.</li>
+</ul>
+<h3 id="common-issues-6"><a class="anchor" href="#common-issues-6">#</a>Common issues</h3>
+<ul>
+<li>sound not visible;</li>
+<li>wrong artist/title;</li>
+<li>delivered sound and original sound are separate;</li>
+<li>only part of an album appears;</li>
+<li>sound unavailable for business use;</li>
+<li>muted videos;</li>
+<li>wrong clip start;</li>
+<li>duplicate sounds;</li>
+<li>rights conflict.</li>
+</ul>
+<p>Operator evidence should include sound URL/ID, video examples, ISRC, UPC, territory, account type, screenshot, and desired action.</p>
+<p>Official: <a href="https://artists.tiktok.com/">TikTok for Artists</a></p>
+<h2 id="129-meta-facebook-and-instagram"><a class="anchor" href="#129-meta-facebook-and-instagram">#</a>12.9 Meta: Facebook and Instagram</h2>
+<h3 id="two-different-operational-areas"><a class="anchor" href="#two-different-operational-areas">#</a>Two different operational areas</h3>
+<ol>
+<li><strong>Music-library delivery:</strong> makes eligible music available in consumer music features.</li>
+<li><strong>Rights management:</strong> identifies matching content and applies rights policies for eligible partners.</li>
+</ol>
+<p>Do not assume a release appearing in the music library means a Rights Manager reference is active, or vice versa.</p>
+<h3 id="operational-focus-4"><a class="anchor" href="#operational-focus-4">#</a>Operational focus</h3>
+<ul>
+<li>verify availability on Facebook and Instagram;</li>
+<li>confirm artist/title;</li>
+<li>manage references, ownership, claims, disputes, and allowlists;</li>
+<li>exclude non-exclusive or unsafe reference material;</li>
+<li>distinguish organic music use from advertising/commercial use;</li>
+<li>document page/account/video IDs.</li>
+</ul>
+<h3 id="common-issues-7"><a class="anchor" href="#common-issues-7">#</a>Common issues</h3>
+<ul>
+<li>official audio missing;</li>
+<li>Reel/story audio unavailable by territory or account type;</li>
+<li>original audio not linked;</li>
+<li>claim on an authorized client page;</li>
+<li>ownership conflict;</li>
+<li>reference rejected;</li>
+<li>release visible on one Meta app but not the other;</li>
+<li>usage blocked in advertising.</li>
+</ul>
+<p>Official: <a href="https://www.facebook.com/business/help">Meta Business Help Center</a></p>
+<h2 id="1210-snapchat"><a class="anchor" href="#1210-snapchat">#</a>12.10 Snapchat</h2>
+<h3 id="operational-focus-5"><a class="anchor" href="#operational-focus-5">#</a>Operational focus</h3>
+<ul>
+<li>confirm release delivery to Snap’s music catalogue;</li>
+<li>verify album/EP track completeness;</li>
+<li>check sound metadata and artist;</li>
+<li>distinguish release delivery from rights-enforcement functionality;</li>
+<li>verify territory and app availability;</li>
+<li>retain Snap sound links and IDs when accessible.</li>
+</ul>
+<h3 id="common-issues-8"><a class="anchor" href="#common-issues-8">#</a>Common issues</h3>
+<ul>
+<li>only one track from an EP/album appears;</li>
+<li>sound missing;</li>
+<li>wrong title or artist;</li>
+<li>catalogue delay;</li>
+<li>regional restriction;</li>
+<li>clip behavior differs from other social DSPs.</li>
+</ul>
+<p>Official: <a href="https://forbusiness.snapchat.com/">Snap for Business</a></p>
+<h2 id="1211-tidal"><a class="anchor" href="#1211-tidal">#</a>12.11 TIDAL</h2>
+<p>Focus on:</p>
+<ul>
+<li>accurate credits;</li>
+<li>artist-profile mapping;</li>
+<li>high-quality and immersive-audio eligibility;</li>
+<li>artist-tool access;</li>
+<li>catalogue availability and version accuracy.</li>
+</ul>
+<p>Official: <a href="https://artists.tidal.com/">TIDAL Artist Home</a></p>
+<h2 id="1212-qobuz"><a class="anchor" href="#1212-qobuz">#</a>12.12 Qobuz</h2>
+<p>Focus on:</p>
+<ul>
+<li>genuine source resolution;</li>
+<li>high-resolution audio provenance;</li>
+<li>download and streaming rights;</li>
+<li>booklet or enhanced assets where supported;</li>
+<li>correct edition/version metadata;</li>
+<li>territory availability.</li>
+</ul>
+<p>Official: <a href="https://www.qobuz.com/">Qobuz</a></p>
+<h2 id="1213-soundcloud"><a class="anchor" href="#1213-soundcloud">#</a>12.13 SoundCloud</h2>
+<p>SoundCloud combines creator uploads, distributor deliveries, monetization, and UGC-like behavior. Confirm which supply route owns the canonical version.</p>
+<p>Common issues:</p>
+<ul>
+<li>duplicate direct upload and delivered track;</li>
+<li>monetization conflict;</li>
+<li>profile mapping;</li>
+<li>takedown/copyright dispute;</li>
+<li>territories;</li>
+<li>replacement of audio or metadata.</li>
+</ul>
+<p>Official: <a href="https://help.soundcloud.com/">SoundCloud Help Center</a></p>
+<h2 id="1214-pandora"><a class="anchor" href="#1214-pandora">#</a>12.14 Pandora</h2>
+<p>Pandora operates in supported territories and combines radio-style and on-demand experiences. Focus on:</p>
+<ul>
+<li>catalogue delivery;</li>
+<li>artist mapping;</li>
+<li>profile tools;</li>
+<li>programming/submission opportunities;</li>
+<li>territory eligibility;</li>
+<li>correct recording and composition metadata.</li>
+</ul>
+<p>Official: <a href="https://www.ampplaybook.com/">Pandora AMP</a></p>
+<h2 id="1215-audiomack-and-boomplay"><a class="anchor" href="#1215-audiomack-and-boomplay">#</a>12.15 Audiomack and Boomplay</h2>
+<p>These platforms can be especially important for African and emerging-market audiences.</p>
+<p>Focus on:</p>
+<ul>
+<li>canonical delivered version versus direct artist upload;</li>
+<li>profile claim and verification;</li>
+<li>territory and release timing;</li>
+<li>editorial/trending submissions;</li>
+<li>genre and language;</li>
+<li>duplicate content;</li>
+<li>analytics and statement reconciliation.</li>
+</ul>
+<p>Official: <a href="https://creators.audiomack.com/">Audiomack Creator App</a>, <a href="https://www.boomplay.com/">Boomplay</a></p>
+<h2 id="1216-yandex-music"><a class="anchor" href="#1216-yandex-music">#</a>12.16 Yandex Music</h2>
+<p>Focus on:</p>
+<ul>
+<li>contracted-territory availability;</li>
+<li>artist mapping;</li>
+<li>Cyrillic and Latin metadata;</li>
+<li>local-language titles;</li>
+<li>profile tools;</li>
+<li>monthly-listener interpretation;</li>
+<li>geopolitical, licensing, payment, and contractual restrictions.</li>
+</ul>
+<p>Official: <a href="https://music.yandex.com/">Yandex Music</a></p>
+<h2 id="1217-jiosaavn-kkbox-tencent-and-netease"><a class="anchor" href="#1217-jiosaavn-kkbox-tencent-and-netease">#</a>12.17 JioSaavn, KKBOX, Tencent, and NetEase</h2>
+<p>These services require strong regional localization and may be reached through specialized delivery partnerships.</p>
+<p>Check:</p>
+<ul>
+<li>contracted service and territory;</li>
+<li>local partner;</li>
+<li>script/localization requirements;</li>
+<li>artist IDs;</li>
+<li>censorship or content restrictions;</li>
+<li>commercial model;</li>
+<li>reporting currency and delay;</li>
+<li>profile/editorial access;</li>
+<li>takedown route.</li>
+</ul>
+<p>Official: <a href="https://www.jiosaavn.com/">JioSaavn</a>, <a href="https://www.kkbox.com/">KKBOX</a>, <a href="https://www.tencentmusic.com/">Tencent Music</a>, <a href="https://music.163.com/">NetEase Cloud Music</a></p>
+<h2 id="1218-beatport"><a class="anchor" href="#1218-beatport">#</a>12.18 Beatport</h2>
+<p>Beatport is a specialist electronic-music service where metadata accuracy directly affects DJ discovery.</p>
+<p>Focus on:</p>
+<ul>
+<li>supported electronic genre/subgenre;</li>
+<li>label;</li>
+<li>mix/version title;</li>
+<li>BPM and key where supplied;</li>
+<li>release exclusivity or preorder arrangements;</li>
+<li>territory and pricing;</li>
+<li>artist and label profiles;</li>
+<li>correct release date;</li>
+<li>high-quality audio.</li>
+</ul>
+<p>Do not classify non-electronic material into an unrelated genre simply to gain delivery.</p>
+<p>Official: <a href="https://greenroomsupport.beatport.com/hc/en-us/sections/4411779599892-Label-FAQ">Beatport label support</a>, <a href="https://greenroomsupport.beatport.com/hc/en-us/articles/15738573756948-Metadata-Quality-Standards">metadata quality standards</a></p>
+<h2 id="1219-traxsource"><a class="anchor" href="#1219-traxsource">#</a>12.19 Traxsource</h2>
+<p>Focus on:</p>
+<ul>
+<li>house and electronic genre accuracy;</li>
+<li>label identity;</li>
+<li>artist mapping;</li>
+<li>version/mix naming;</li>
+<li>release strategy and promotional lead time;</li>
+<li>specialist-store suitability.</li>
+</ul>
+<p>Official: <a href="https://www.traxsource.com/">Traxsource</a></p>
+<hr>
+<h1 id="13-troubleshooting-playbooks"><a class="anchor" href="#13-troubleshooting-playbooks">#</a>13. Troubleshooting playbooks</h1>
+<h2 id="131-release-missing-on-one-dsp"><a class="anchor" href="#131-release-missing-on-one-dsp">#</a>13.1 Release missing on one DSP</h2>
+<ol>
+<li>Confirm that DSP was selected and contracted.</li>
+<li>Check delivery acknowledgement and error message.</li>
+<li>Validate start date, timezone, territory, and deal.</li>
+<li>Search by UPC, ISRC, artist, and title.</li>
+<li>Check whether the release was rejected, hidden, or under review.</li>
+<li>Compare resource count and package.</li>
+<li>Escalate with delivery ID and evidence.</li>
+<li>Avoid duplicate redelivery while the first delivery is processing.</li>
+</ol>
+<h2 id="132-only-some-tracks-are-live"><a class="anchor" href="#132-only-some-tracks-are-live">#</a>13.2 Only some tracks are live</h2>
+<p>Check:</p>
+<ul>
+<li>missing audio resource;</li>
+<li>track-level rights or territory;</li>
+<li>duplicate ISRC;</li>
+<li>policy rejection;</li>
+<li>explicit or title issue;</li>
+<li>track linked to another product;</li>
+<li>social platform supports only selected resources;</li>
+<li>ingestion still processing.</li>
+</ul>
+<h2 id="133-wrong-artist-profile"><a class="anchor" href="#133-wrong-artist-profile">#</a>13.3 Wrong artist profile</h2>
+<ol>
+<li>Confirm intended primary/featured role.</li>
+<li>Verify delivery contained the correct artist ID.</li>
+<li>Capture wrong and correct URLs.</li>
+<li>Check whether a new profile is actually required.</li>
+<li>Submit mapping correction.</li>
+<li>Update the internal artist registry.</li>
+<li>Verify all tracks and territories after correction.</li>
+</ol>
+<h2 id="134-duplicate-release"><a class="anchor" href="#134-duplicate-release">#</a>13.4 Duplicate release</h2>
+<p>Identify:</p>
+<ul>
+<li>same or different distributor;</li>
+<li>same UPC;</li>
+<li>same ISRCs;</li>
+<li>metadata/asset differences;</li>
+<li>active rights holder;</li>
+<li>desired canonical version.</li>
+</ul>
+<p>Do not take down either version until ownership and continuity risks are clear.</p>
+<h2 id="135-metadata-update-not-reflected"><a class="anchor" href="#135-metadata-update-not-reflected">#</a>13.5 Metadata update not reflected</h2>
+<ol>
+<li>Confirm the field is updateable.</li>
+<li>Confirm update was sent to the exact live product.</li>
+<li>Check acknowledgement.</li>
+<li>Allow the contracted processing window.</li>
+<li>Clear local cache/test another device only as a display check.</li>
+<li>Escalate with old value, new value, timestamp, UPC, ISRC, URL, and screenshots.</li>
+</ol>
+<h2 id="136-release-held-for-review"><a class="anchor" href="#136-release-held-for-review">#</a>13.6 Release held for review</h2>
+<ul>
+<li>verify rights and identity documentation;</li>
+<li>check artificial-streaming or impersonation indicators;</li>
+<li>review metadata and artwork;</li>
+<li>avoid repeated changes;</li>
+<li>provide clear chain of title;</li>
+<li>record submission and case dates;</li>
+<li>communicate that approval timing is controlled by the platform.</li>
+</ul>
+<h2 id="137-ugc-claim-conflict"><a class="anchor" href="#137-ugc-claim-conflict">#</a>13.7 UGC claim conflict</h2>
+<ol>
+<li>Identify asset, reference, claim, ownership territories, and claimant.</li>
+<li>Determine whether conflict concerns master rights, composition, or both.</li>
+<li>Check contract term and territory.</li>
+<li>Compare reference files.</li>
+<li>Pause aggressive enforcement where ownership is uncertain.</li>
+<li>Contact the conflicting party/platform with evidence.</li>
+<li>Record resolution and update ownership.</li>
+</ol>
+<h2 id="138-social-sound-unavailable"><a class="anchor" href="#138-social-sound-unavailable">#</a>13.8 Social sound unavailable</h2>
+<p>Check:</p>
+<ul>
+<li>app and territory;</li>
+<li>account type;</li>
+<li>official sound versus original sound;</li>
+<li>track eligibility;</li>
+<li>delivery state;</li>
+<li>rights restriction;</li>
+<li>sound duration/clip;</li>
+<li>whether the release is live on audio DSPs but not the social feed;</li>
+<li>exact sound and video IDs.</li>
+</ul>
+<h2 id="139-audio-or-artwork-is-wrong"><a class="anchor" href="#139-audio-or-artwork-is-wrong">#</a>13.9 Audio or artwork is wrong</h2>
+<p>Treat as high priority.</p>
+<ul>
+<li>Verify exact live object.</li>
+<li>Stop scheduled marketing if material.</li>
+<li>Decide whether update is supported.</li>
+<li>Obtain replacement approval.</li>
+<li>Assess whether a takedown/new delivery would break continuity.</li>
+<li>Send one controlled instruction.</li>
+<li>Verify every priority DSP.</li>
+</ul>
+<h2 id="1310-release-date-changed-or-missed"><a class="anchor" href="#1310-release-date-changed-or-missed">#</a>13.10 Release date changed or missed</h2>
+<ul>
+<li>confirm submitted date and timezone;</li>
+<li>inspect recipient deal dates;</li>
+<li>check late delivery/rejection;</li>
+<li>document who approved the change;</li>
+<li>do not backdate a new release deceptively;</li>
+<li>update campaign stakeholders;</li>
+<li>preserve original-release-date accuracy.</li>
+</ul>
+<hr>
+<h1 id="14-escalation-standards"><a class="anchor" href="#14-escalation-standards">#</a>14. Escalation standards</h1>
+<h2 id="141-required-evidence"><a class="anchor" href="#141-required-evidence">#</a>14.1 Required evidence</h2>
+<p>Every DSP case should include:</p>
+<ul>
+<li>concise subject;</li>
+<li>DSP and issue type;</li>
+<li>urgency and business impact;</li>
+<li>artist;</li>
+<li>release and track title;</li>
+<li>UPC;</li>
+<li>ISRC(s);</li>
+<li>DSP URLs/IDs;</li>
+<li>expected result;</li>
+<li>actual result;</li>
+<li>territories;</li>
+<li>delivery/update/takedown date;</li>
+<li>delivery batch/message ID;</li>
+<li>screenshots or error text;</li>
+<li>previous case number;</li>
+<li>rights evidence where relevant.</li>
+</ul>
+<h2 id="142-severity"><a class="anchor" href="#142-severity">#</a>14.2 Severity</h2>
+<table>
+<thead>
+<tr>
+<th>Severity</th>
+<th>Definition</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>P1 Critical</td>
+<td>Rights, legal, security, or major live-release incident</td>
+<td>Unauthorized release, fraudulent takedown, severe claim blocking</td>
+</tr>
+<tr>
+<td>P2 High</td>
+<td>Release-day or major catalogue impact</td>
+<td>Priority release missing, wrong audio, entire album incomplete</td>
+</tr>
+<tr>
+<td>P3 Normal</td>
+<td>Material but limited issue</td>
+<td>Wrong profile, credits, artwork update</td>
+</tr>
+<tr>
+<td>P4 Low</td>
+<td>Cosmetic, informational, or future improvement</td>
+<td>Minor profile text or analytics question</td>
+</tr>
+</tbody></table>
+<p>Do not mark every delayed request urgent. Clear severity improves trust and response quality.</p>
+<h2 id="143-escalation-subject-format"><a class="anchor" href="#143-escalation-subject-format">#</a>14.3 Escalation subject format</h2>
+<p><code>[Severity] [DSP] [Issue] — Artist — Release — UPC</code></p>
+<p>Example:</p>
+<p><code>[P2] Spotify Wrong Artist Mapping — Artist Name — Release Title — 123456789012</code></p>
+<h2 id="144-case-log-fields"><a class="anchor" href="#144-case-log-fields">#</a>14.4 Case log fields</h2>
+<ul>
+<li>case ID;</li>
+<li>opened date;</li>
+<li>last follow-up;</li>
+<li>owner;</li>
+<li>DSP;</li>
+<li>issue category;</li>
+<li>identifiers;</li>
+<li>severity;</li>
+<li>status;</li>
+<li>next action;</li>
+<li>deadline;</li>
+<li>response;</li>
+<li>resolution;</li>
+<li>root cause;</li>
+<li>prevention action.</li>
+</ul>
+<hr>
+<h1 id="15-operational-controls-and-kpis"><a class="anchor" href="#15-operational-controls-and-kpis">#</a>15. Operational controls and KPIs</h1>
+<h2 id="151-suggested-kpis"><a class="anchor" href="#151-suggested-kpis">#</a>15.1 Suggested KPIs</h2>
+<table>
+<thead>
+<tr>
+<th>KPI</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>First-pass QC rate</td>
+<td>Releases passing QC without return ÷ releases reviewed</td>
+</tr>
+<tr>
+<td>On-time delivery rate</td>
+<td>Releases delivered by internal deadline ÷ planned releases</td>
+</tr>
+<tr>
+<td>On-time live rate</td>
+<td>Releases correctly live by release time ÷ planned releases</td>
+</tr>
+<tr>
+<td>Metadata defect rate</td>
+<td>Confirmed metadata issues ÷ delivered releases</td>
+</tr>
+<tr>
+<td>Mapping accuracy</td>
+<td>Correctly mapped artist products ÷ checked products</td>
+</tr>
+<tr>
+<td>Mean time to resolve</td>
+<td>Average time from case open to confirmed resolution</td>
+</tr>
+<tr>
+<td>Takedown accuracy</td>
+<td>Correct removals without over-removal ÷ takedowns</td>
+</tr>
+<tr>
+<td>UGC conflict rate</td>
+<td>Assets with ownership conflict ÷ active assets</td>
+</tr>
+<tr>
+<td>Reference eligibility error rate</td>
+<td>Ineligible references activated ÷ references reviewed</td>
+</tr>
+<tr>
+<td>Catalogue match rate</td>
+<td>Statement lines matched to catalogue ÷ statement lines</td>
+</tr>
+</tbody></table>
+<h2 id="152-weekly-review"><a class="anchor" href="#152-weekly-review">#</a>15.2 Weekly review</h2>
+<ul>
+<li>upcoming releases inside four weeks;</li>
+<li>QC failures and missing data;</li>
+<li>late acknowledgements;</li>
+<li>live verification exceptions;</li>
+<li>wrong-profile cases;</li>
+<li>takedowns and rights disputes;</li>
+<li>YouTube/Meta ownership conflicts;</li>
+<li>TikTok/Snap problematic deliveries;</li>
+<li>platform warnings and fraud notices;</li>
+<li>unresolved cases past SLA;</li>
+<li>statement/catalogue exceptions.</li>
+</ul>
+<h2 id="153-access-control"><a class="anchor" href="#153-access-control">#</a>15.3 Access control</h2>
+<ul>
+<li>use named accounts, not shared credentials;</li>
+<li>enforce two-factor authentication;</li>
+<li>apply least-privilege roles;</li>
+<li>remove former team members promptly;</li>
+<li>review access quarterly;</li>
+<li>keep an approval trail for sends, takedowns, ownership changes, and claims;</li>
+<li>never share codes or passwords in tickets.</li>
+</ul>
+<h2 id="154-change-management"><a class="anchor" href="#154-change-management">#</a>15.4 Change management</h2>
+<p>Update this wiki when:</p>
+<ul>
+<li>a DSP changes its specification or policy;</li>
+<li>the distributor changes its workflow;</li>
+<li>a recurring incident reveals a missing control;</li>
+<li>new services are added;</li>
+<li>contract rights change;</li>
+<li>a platform tool launches or retires.</li>
+</ul>
+<p>Record:</p>
+<ul>
+<li>date;</li>
+<li>section;</li>
+<li>change;</li>
+<li>source;</li>
+<li>editor;</li>
+<li>approval.</li>
+</ul>
+<hr>
+<h1 id="16-templates"><a class="anchor" href="#16-templates">#</a>16. Templates</h1>
+<h2 id="161-release-intake"><a class="anchor" href="#161-release-intake">#</a>16.1 Release intake</h2>
+<pre><code class="language-text">Label:
+Artist:
+Release title:
+Release type:
+Digital release date and timezone:
+Original release date:
+UPC/EAN:
+Tracks and ISRCs:
+Primary/featured artists:
+DSP artist IDs:
+Contributors and roles:
+Language:
+Genre:
+Explicit status:
+P-line:
+C-line:
+Territories:
+Rights term:
+DSP exclusions:
+Editorial focus track:
+Audio folder:
+Artwork file:
+Final approver:
+Rights declaration attached: Yes/No
+</code></pre>
+<h2 id="162-dsp-issue-request"><a class="anchor" href="#162-dsp-issue-request">#</a>16.2 DSP issue request</h2>
+<pre><code class="language-text">DSP:
+Issue:
+Severity:
+Artist:
+Release:
+Track:
+UPC:
+ISRC:
+DSP URL/ID:
+Territory:
+Delivery date:
+Batch/message ID:
+Expected:
+Actual:
+Requested action:
+Evidence:
+Previous case:
+</code></pre>
+<h2 id="163-wrong-artist-mapping"><a class="anchor" href="#163-wrong-artist-mapping">#</a>16.3 Wrong artist mapping</h2>
+<pre><code class="language-text">Please move the release/track below from the incorrect artist profile to the
+correct artist profile.
+
+Release/track URL:
+Incorrect artist profile:
+Correct artist profile:
+UPC:
+ISRC:
+Artist role:
+
+Please also update the mapping to prevent future releases from being assigned
+to the incorrect profile.
+</code></pre>
+<h2 id="164-rights-verification"><a class="anchor" href="#164-rights-verification">#</a>16.4 Rights verification</h2>
+<pre><code class="language-text">Please verify and confirm the rights for the release(s) below before delivery.
+
+Confirm:
+1. Master ownership or exclusive licence
+2. Composition/lyrics authorization
+3. Sample, beat, remix, and artwork clearance
+4. Authorized territories and term
+5. UGC fingerprinting/claim eligibility
+
+Release:
+UPC:
+ISRC(s):
+Rights holder:
+Supporting documents:
+</code></pre>
+<h2 id="165-takedown-approval"><a class="anchor" href="#165-takedown-approval">#</a>16.5 Takedown approval</h2>
+<pre><code class="language-text">Target DSP(s):
+Release/track:
+UPC:
+ISRC(s):
+DSP URL(s):
+Territory:
+Reason:
+Authority:
+Urgency:
+Impact reviewed:
+Approved by:
+Approval date:
+</code></pre>
+<h2 id="166-post-release-report"><a class="anchor" href="#166-post-release-report">#</a>16.6 Post-release report</h2>
+<pre><code class="language-text">Release:
+Release date:
+Priority DSPs checked:
+Correctly live:
+Delayed/missing:
+Mapping issues:
+Metadata/asset issues:
+Social sound status:
+Cases opened:
+Owner and next action:
+Final status:
+</code></pre>
+<hr>
+<h1 id="17-glossary"><a class="anchor" href="#17-glossary">#</a>17. Glossary</h1>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Acknowledgement</td>
+<td>Recipient response confirming processing state or errors</td>
+</tr>
+<tr>
+<td>Aggregator</td>
+<td>Distributor combining content from multiple rights holders</td>
+</tr>
+<tr>
+<td>Art Track</td>
+<td>YouTube-generated video presenting a delivered recording</td>
+</tr>
+<tr>
+<td>Asset</td>
+<td>Platform object representing a recording, video, or other right</td>
+</tr>
+<tr>
+<td>Catalogue transfer</td>
+<td>Movement of content administration between distributors</td>
+</tr>
+<tr>
+<td>Claim</td>
+<td>Rights assertion against matched or identified content</td>
+</tr>
+<tr>
+<td>C-line</td>
+<td>Copyright notice generally associated with release-level materials</td>
+</tr>
+<tr>
+<td>Content ID</td>
+<td>YouTube’s eligible partner matching and rights-management system</td>
+</tr>
+<tr>
+<td>Deal</td>
+<td>Territory, dates, use types, and commercial availability instructions</td>
+</tr>
+<tr>
+<td>DDEX</td>
+<td>Standards organization for music-data exchange</td>
+</tr>
+<tr>
+<td>DPID</td>
+<td>DDEX Party Identifier</td>
+</tr>
+<tr>
+<td>DSP</td>
+<td>Digital Service Provider</td>
+</tr>
+<tr>
+<td>ERN</td>
+<td>Electronic Release Notification</td>
+</tr>
+<tr>
+<td>Fingerprint/reference</td>
+<td>File used by a recognition system to identify matches</td>
+</tr>
+<tr>
+<td>GTIN</td>
+<td>Global Trade Item Number</td>
+</tr>
+<tr>
+<td>Ingestion</td>
+<td>DSP processing of a delivery</td>
+</tr>
+<tr>
+<td>IPI/CAE</td>
+<td>Identifier for parties in rights-management systems</td>
+</tr>
+<tr>
+<td>ISRC</td>
+<td>Identifier for a specific sound recording or music video</td>
+</tr>
+<tr>
+<td>ISWC</td>
+<td>Identifier for a musical work</td>
+</tr>
+<tr>
+<td>Metadata</td>
+<td>Structured information describing content and rights context</td>
+</tr>
+<tr>
+<td>OAC</td>
+<td>Official Artist Channel on YouTube</td>
+</tr>
+<tr>
+<td>Ownership conflict</td>
+<td>Overlapping rights assertions in the same territory</td>
+</tr>
+<tr>
+<td>P-line</td>
+<td>Copyright notice associated with a sound recording</td>
+</tr>
+<tr>
+<td>Profile mapping</td>
+<td>Linking delivered content to the correct artist page</td>
+</tr>
+<tr>
+<td>Reference overlap</td>
+<td>Two references containing matching audio/video</td>
+</tr>
+<tr>
+<td>Release Radar</td>
+<td>Spotify personalized new-release playlist</td>
+</tr>
+<tr>
+<td>Rights Manager</td>
+<td>Meta rights-management tooling for eligible partners</td>
+</tr>
+<tr>
+<td>SLA</td>
+<td>Target response or resolution time</td>
+</tr>
+<tr>
+<td>Takedown</td>
+<td>Instruction to remove or end availability</td>
+</tr>
+<tr>
+<td>UPC/EAN</td>
+<td>Common product identifiers represented within the GTIN system</td>
+</tr>
+<tr>
+<td>UGC</td>
+<td>User-generated content</td>
+</tr>
+</tbody></table>
+<hr>
+<h1 id="18-official-references"><a class="anchor" href="#18-official-references">#</a>18. Official references</h1>
+<h2 id="standards"><a class="anchor" href="#standards">#</a>Standards</h2>
+<ul>
+<li><a href="https://kb.ddex.net/about-ddex-standards/ddex-standards">DDEX standards overview</a></li>
+<li><a href="https://kb.ddex.net/implementing-each-standard/electronic-release-notification-message-suite-%28ern%29/">DDEX Electronic Release Notification</a></li>
+<li><a href="https://isrc.ifpi.org/isrc-standard/isrc-handbook">IFPI ISRC Handbook</a></li>
+<li><a href="https://isrc.ifpi.org/faqs">IFPI ISRC FAQ</a></li>
+<li><a href="https://www.gs1.org/standards/get-barcodes">GS1 barcodes and GTINs</a></li>
+</ul>
+<h2 id="priority-dsps"><a class="anchor" href="#priority-dsps">#</a>Priority DSPs</h2>
+<ul>
+<li><a href="https://support.spotify.com/us/artists/">Spotify for Artists Help</a></li>
+<li><a href="https://artists.apple.com/support">Apple Music for Artists Support</a></li>
+<li><a href="https://support.google.com/youtube/topic/3505067">YouTube Music partner help</a></li>
+<li><a href="https://artists.amazonmusic.com/">Amazon Music for Artists</a></li>
+<li><a href="https://creators.deezer.com/">Deezer for Creators</a></li>
+<li><a href="https://artists.anghami.com/">Anghami for Artists</a></li>
+<li><a href="https://artists.tiktok.com/">TikTok for Artists</a></li>
+<li><a href="https://www.facebook.com/business/help">Meta Business Help</a></li>
+<li><a href="https://forbusiness.snapchat.com/">Snap for Business</a></li>
+</ul>
+<h2 id="specialist-and-regional-services"><a class="anchor" href="#specialist-and-regional-services">#</a>Specialist and regional services</h2>
+<ul>
+<li><a href="https://artists.tidal.com/">TIDAL Artist Home</a></li>
+<li><a href="https://help.soundcloud.com/">SoundCloud Help</a></li>
+<li><a href="https://www.ampplaybook.com/">Pandora AMP Playbook</a></li>
+<li><a href="https://creators.audiomack.com/">Audiomack Creators</a></li>
+<li><a href="https://greenroomsupport.beatport.com/">Beatport label support</a></li>
+<li><a href="https://www.qobuz.com/">Qobuz</a></li>
+<li><a href="https://www.boomplay.com/">Boomplay</a></li>
+<li><a href="https://music.yandex.com/">Yandex Music</a></li>
+<li><a href="https://www.jiosaavn.com/">JioSaavn</a></li>
+<li><a href="https://www.kkbox.com/">KKBOX</a></li>
+<li><a href="https://www.tencentmusic.com/">Tencent Music Entertainment</a></li>
+<li><a href="https://music.163.com/">NetEase Cloud Music</a></li>
+<li><a href="https://www.traxsource.com/">Traxsource</a></li>
+</ul>
+<hr>
+<h2 id="document-control-note"><a class="anchor" href="#document-control-note">#</a>Document-control note</h2>
+<p>This wiki provides operational guidance, not legal advice. Contractual rights, platform agreements, legal notices, and current recipient specifications take priority. Review high-risk rights matters with authorized legal or business-affairs personnel.</p>
+</article></main>
+<footer>DSP Operations Wiki · Version 1.0 · Living operations reference</footer>
+<script>
+(()=>{const src=document.querySelector('#source'),tabs=document.querySelector('#tabs'),panels=document.querySelector('#panels'),search=document.querySelector('#search'),empty=document.querySelector('#empty'),nodes=[...src.children],starts=nodes.map((n,i)=>n.tagName==='H1'&&/^\d+\./.test(n.textContent.trim())?i:-1).filter(i=>i>=0);const sections=starts.map((start,i)=>{const end=starts[i+1]??nodes.length,h=nodes[start],num=h.textContent.trim().match(/^\d+/)?.[0]||String(i+1),label=h.textContent.trim().replace(/^\d+\.\s*/,''),panel=document.createElement('article');panel.className='panel';panel.id='panel-'+h.id;panel.role='tabpanel';panel.hidden=i!==0;nodes.slice(start,end).forEach(n=>panel.append(n));panels.append(panel);const button=document.createElement('button');button.className='tab';button.type='button';button.role='tab';button.setAttribute('aria-selected',i===0);button.innerHTML='<span>'+num.padStart(2,'0')+'</span> '+label;tabs.append(button);return{h,label,panel,button,text:panel.textContent.toLowerCase()}});src.remove();let active=0;function open(i,hash=true){if(i<0)return;active=i;sections.forEach((s,n)=>{s.panel.hidden=n!==i;s.button.setAttribute('aria-selected',n===i);s.button.tabIndex=n===i?0:-1});sections[i].button.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});if(hash)history.replaceState(null,'','#'+sections[i].h.id)}sections.forEach((s,i)=>s.button.onclick=()=>open(i));tabs.onkeydown=e=>{if(!['ArrowRight','ArrowLeft','Home','End'].includes(e.key))return;e.preventDefault();let n=e.key==='Home'?0:e.key==='End'?sections.length-1:e.key==='ArrowRight'?(active+1)%sections.length:(active-1+sections.length)%sections.length;open(n);sections[n].button.focus()};function hash(){const id=decodeURIComponent(location.hash.slice(1));if(!id)return;const i=sections.findIndex(s=>s.panel.querySelector('#'+CSS.escape(id)));if(i>=0){open(i,false);setTimeout(()=>document.getElementById(id)?.scrollIntoView(),0)}}addEventListener('hashchange',hash);hash();document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=decodeURIComponent(a.hash.slice(1)),i=sections.findIndex(s=>s.panel.querySelector('#'+CSS.escape(id)));if(i>=0){open(i,false);setTimeout(()=>document.getElementById(id)?.scrollIntoView({behavior:'smooth'}),30)}});search.oninput=()=>{const q=search.value.trim().toLowerCase();let count=0;sections.forEach(s=>{const show=!q||s.label.toLowerCase().includes(q)||s.text.includes(q);s.button.hidden=!show;if(show)count++});empty.style.display=count?'none':'block';if(count&&sections[active].button.hidden)open(sections.findIndex(s=>!s.button.hidden),false)}})();
+</script></body></html>
